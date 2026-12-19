@@ -1,0 +1,2 @@
+# Wyjątki skanera sekretów (gitleaks). Fałszywy alarm oznacza się komentarzem `gitleaks:allow`
+# w wierszu ze znaleziskiem, zawsze z powodem obok. Prawdziwy sekret trzeba unieważnić, nie ukrywać.

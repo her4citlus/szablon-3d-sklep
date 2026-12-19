@@ -1,0 +1,32 @@
+/* Wzorzec poprawnego CSS: w komentarzu wolno napisać linear-gradient i lorem ipsum, to nie jest kod. */
+body {
+  font-family: 'Onest', system-ui, sans-serif;
+  background: var(--tlo);
+  color: var(--tusz);
+}
+
+h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.przycisk-glowny {
+  background: var(--akcent);
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.probka-koloru[aria-pressed='true'] {
+  outline: 2px solid var(--akcent);
+}
+
+.koszyk-licznik {
+  background: var(--tlo-przycisku);
+}
+
+.ikona-tla {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+}
+
+@keyframes wjazd {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

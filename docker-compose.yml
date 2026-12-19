@@ -1,0 +1,50 @@
+# Sklep i Caddy (HTTPS) w Dockerze. Opis: docs/WDROZENIE.md, „Uruchomienie w Dockerze”.
+# Sekrety i ustawienia są tylko w pliku .env obok tego pliku (wzór: .env.example).
+# Uruchomienie: docker compose up -d --build
+
+services:
+  sklep:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      # Nadpisują wartości z .env: w kontenerze adres bierzemy z DOMENA, a przed sklepem stoi Caddy.
+      NEXT_PUBLIC_SERVER_URL: https://${DOMENA:?Wpisz DOMENA=twoj-sklep.pl w pliku .env}
+      ZAUFANE_PROXY: '1'
+      DATABASE_URL: file:/app/baza/sklep.db
+    volumes:
+      - baza:/app/baza
+      - media:/app/public/media
+      - modele3d:/app/public/modele3d
+      # Pliki STL/3MF od klientów z formularza „Druk z Twojego pliku” (dane osobowe).
+      - zapytania_o_druk:/app/dane/zapytania-o-druk
+      - kopie:/app/kopie
+    # Portu sklepu nie wystawiamy na zewnątrz: ruch idzie tylko przez Caddy.
+    expose:
+      - '3210'
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - sklep
+    environment:
+      DOMENA: ${DOMENA:?Wpisz DOMENA=twoj-sklep.pl w pliku .env}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dane:/data
+      - caddy_konfiguracja:/config
+
+volumes:
+  baza:
+  media:
+  modele3d:
+  zapytania_o_druk:
+  kopie:
+  caddy_dane:
+  caddy_konfiguracja:

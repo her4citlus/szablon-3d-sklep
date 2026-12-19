@@ -1,0 +1,177 @@
+// Wspólny wygląd panelu: kroje, przyciski i obrysy pól. Dołączony przez `@use` w custom.scss.
+// Kroje (`--font-body`, `--sklep-kroj-naglowki`) podaje `src/panel/wyglad/kroje.ts`.
+// Tylko zmienne panelu; reguły są poza warstwą `payload-default`, więc wygrywają z Payloadem.
+
+// ── Kroje: te same dwie rodziny co w witrynie ──────────────────────────────
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.sklep-logo__nazwa,
+.sklep-zamowienie__numer,
+.sklep-licznik__liczba {
+  font-family: var(--sklep-kroj-naglowki, var(--font-body));
+  letter-spacing: -0.015em;
+}
+
+// ── Przyciski: jeden zestaw — główny, drugorzędny, niebezpieczny ──────────
+// Główny (`primary`) ma akcent sklepu (custom.scss). Drugorzędny to obrys tuszem; `subtle`
+// i `pill` (np. „Utwórz nowy” na liście) wyglądają tak samo, żeby nie udawały etykiety.
+// Niebezpieczny (`error`, „Anuluj zamówienie”) to obrys i tekst w kolorze błędu.
+
+.btn--style-primary,
+.btn--style-secondary,
+.btn--style-subtle,
+.btn--style-pill,
+.btn--style-error {
+  --btn-font-weight: 600;
+  border-radius: var(--style-radius-m);
+  font-size: 14px;
+
+  &.btn--size-small,
+  &.btn--size-medium {
+    // 22 px wiersza + 2 × 8 px + obrys = 40 px wysokości.
+    --btn-padding-block-start: 8px;
+    --btn-padding-block-end: 8px;
+    --btn-padding-inline-start: 16px;
+    --btn-padding-inline-end: 16px;
+  }
+
+  // Ikona po lewej/prawej (np. „+”): mniejszy odstęp od tej krawędzi, jak w Payloadzie.
+  &.btn--icon-position-left {
+    --btn-padding-inline-start: 12px;
+  }
+
+  &.btn--icon-position-right {
+    --btn-padding-inline-end: 12px;
+  }
+}
+
+.btn--style-secondary,
+.btn--style-subtle,
+.btn--style-pill {
+  --color: var(--theme-text);
+  --bg-color: transparent;
+  --btn-border: 1px solid var(--theme-elevation-800);
+  --hover-color: var(--theme-text);
+  --hover-bg: var(--theme-elevation-100);
+  --hover-btn-border: 1px solid var(--theme-elevation-900);
+
+  &.btn--disabled {
+    --color: var(--theme-elevation-500);
+    --btn-border: 1px solid var(--theme-elevation-300);
+    --hover-btn-border: var(--btn-border);
+    --hover-bg: transparent;
+    --hover-color: var(--color);
+  }
+}
+
+.btn--style-error {
+  --color: var(--sklep-blad-tekst);
+  --bg-color: transparent;
+  --btn-border: 1px solid var(--sklep-blad-tekst);
+  --hover-color: var(--sklep-blad-tekst);
+  --hover-bg: color-mix(in srgb, var(--sklep-blad-tekst) 8%, transparent);
+  --hover-btn-border: 1px solid var(--sklep-blad-tekst);
+
+  &.btn--disabled {
+    opacity: 0.5;
+  }
+}
+
+// Odnośniki wyglądające jak przycisk (`a.btn`, np. „Rachunek do druku”): tekst bez podkreślenia,
+// wyśrodkowany w pionie jak w zwykłym przycisku.
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+// ── Pola: obrys co najmniej 3:1 do tła (WCAG 1.4.11) ─────────────────────
+// Payload rysuje obrys pól stopniem 150 (ok. 1,3:1). Stopień 400 daje ok. 3,2:1 na białym
+// polu i papierowym tle w motywie jasnym oraz ok. 3,2:1 w ciemnym.
+
+.field-type input:not([type='checkbox']):not([type='radio']):not([type='color']),
+.field-type textarea,
+.field-type .rs__control,
+.checkbox-input__input,
+.sklep-akcje__pola :is(input, select),
+.sklep-eksport__pola :is(input, select),
+.sklep-akcent__wlasny :is(input, select) {
+  border-color: var(--theme-elevation-400);
+
+  &:hover {
+    border-color: var(--theme-elevation-700);
+  }
+}
+
+.field-type input:not([type='checkbox']):not([type='radio']):focus,
+.field-type textarea:focus,
+.field-type .rs__control--is-focused,
+.sklep-akcje__pola :is(input, select):focus,
+.sklep-eksport__pola :is(input, select):focus {
+  border-color: var(--theme-elevation-900);
+  box-shadow: 0 0 0 1px var(--theme-elevation-900);
+}
+
+// ── Cele dotykowe na telefonie: co najmniej 44 px ────────────────────────
+
+@media (max-width: 768px) {
+  .btn--style-primary,
+  .btn--style-secondary,
+  .btn--style-subtle,
+  .btn--style-pill,
+  .btn--style-error {
+    &.btn--size-small,
+    &.btn--size-medium {
+      --btn-padding-block-start: 10px;
+      --btn-padding-block-end: 10px;
+    }
+  }
+}
+
+// Plakietki długości z wtyczki SEO mają kolory w stylu inline (red, orange, green na białym
+// tekście). Zamiast nich spokojne plakietki panelu: „za krótko/za długo” w kolorze błędu,
+// „w sam raz” w tuszu. Pasek pod polem dostaje te same barwy.
+// React zapisuje styl bez spacji (`background-color:red`), przeglądarka po zmianie ze spacją.
+div:is(
+    [style*='background-color:red'],
+    [style*='background-color: red'],
+    [style*='background-color:orange'],
+    [style*='background-color: orange']
+  ) {
+  background-color: var(--theme-elevation-0) !important;
+  box-shadow: inset 0 0 0 1px var(--sklep-blad-tekst);
+  color: var(--sklep-blad-tekst) !important;
+}
+
+div:is([style*='background-color:green'], [style*='background-color: green']) {
+  background-color: var(--theme-elevation-900) !important;
+  color: var(--theme-elevation-0) !important;
+}
+
+div:is([style*='border-radius:2px'], [style*='border-radius: 2px'])[style*='background-color'] {
+  border-radius: var(--style-radius-s) !important;
+  font-weight: 600;
+}
+
+// Pasek postępu pod polem (ten sam kolor co plakietka, ale pełny).
+div:is([style*='position:absolute'], [style*='position: absolute']):is(
+    [style*='background-color:red'],
+    [style*='background-color: red'],
+    [style*='background-color:orange'],
+    [style*='background-color: orange']
+  ) {
+  background-color: var(--sklep-blad-tekst) !important;
+  box-shadow: none;
+}
+
+// „lub” między przyciskami pola pliku stało przy górnej krawędzi wyższych przycisków.
+.file-field__orText {
+  align-self: center;
+}

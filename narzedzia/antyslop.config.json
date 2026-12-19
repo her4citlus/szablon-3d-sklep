@@ -1,0 +1,24 @@
+{
+  "_opis": "Konfiguracja bramki B7 (narzedzia/antyslop.mjs). Ścieżki względem korzenia projektu, ukośniki /. Zasady pochodzą z docs/KIERUNEK.md (sekcje „Gdzie wolno użyć akcentu” i „Zakazy”).",
+  "katalogiWitryny": ["src/app/(app)", "src/components"],
+  "katalogiStylow": ["src"],
+  "pomijane": ["src/app/(payload)", "src/components/ui", "node_modules", ".next"],
+  "ostrzezenieGdyIstnieje": ["src/components/ui"],
+  "plikiTokenow": ["src/app/(app)/tokeny.css", "src/styles/tokeny.css"],
+  "maksRodzinCzcionek": 2,
+  "akcent": {
+    "zmienna": "--akcent",
+    "heksy": ["#FF5B24", "#FFC421", "#2F5BFF", "#1FA971", "#FF6FAE"],
+    "_dozwolone": "Akcent wolno użyć tylko w: głównym przycisku ekranu, liczniku koszyka, obwódce wybranej próbki, aktywnym filtrze i jednej dużej plamie na stronę. Selektory to wyrażenia regularne sprawdzane na pełnym łańcuchu selektora reguły CSS.",
+    "dozwolonePliki": [],
+    "dozwoloneSelektory": [
+      "\\.przycisk-glowny\\b",
+      "\\.koszyk-licznik\\b",
+      "\\[data-testid=['\"]koszyk-licznik['\"]\\]",
+      "\\.probka(-koloru)?\\b[^,]*\\[aria-pressed=['\"]?true['\"]?\\]",
+      "\\.filtr\\b[^,]*(\\[aria-pressed=['\"]?true['\"]?\\]|\\[aria-current|\\.aktywny\\b)",
+      "\\.plama-akcentu\\b"
+    ]
+  },
+  "dozwoloneWlasciwosciAnimacji": ["opacity", "transform", "translate", "scale", "rotate"]
+}

@@ -1,0 +1,23 @@
+/* Pasek przerwy (urlopu) nad nagłówkiem i uwaga o wstrzymanych zamówieniach w koszyku.
+   Odwrócone barwy tuszu i tła: widać go w obu motywach bez nowego koloru. */
+
+.pasek-urlopu {
+  background: var(--tusz);
+  color: var(--tlo);
+  font-size: var(--t-13);
+  line-height: 1.45;
+}
+
+.pasek-urlopu__tresc {
+  padding-block: 10px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.pasek-urlopu strong {
+  font-weight: 600;
+}
+
+.szuflada__wstrzymane {
+  margin-bottom: 12px;
+}

@@ -1,0 +1,102 @@
+/* Katalog /sklep: tytuł z licznikiem, szukanie i sortowanie, pigułki filtrów, stan „brak wyników”. */
+
+.katalog {
+  padding-top: 32px;
+}
+
+.katalog .sekcja__glowka {
+  margin-bottom: 24px;
+}
+
+.katalog__opis {
+  margin-top: 12px;
+  max-width: 30em;
+  color: var(--cichy);
+  text-wrap: pretty;
+}
+
+.katalog__narzedzia {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(200px, auto);
+  gap: 12px;
+}
+
+.katalog__filtry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  margin-bottom: 32px;
+}
+
+.katalog__filtry .pigulki {
+  align-items: center;
+}
+
+.pigulki__etykieta {
+  margin-right: 4px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+}
+
+/* Brak wyników: kafel z jednym zdaniem i drogą wyjścia, nie pusta strona. */
+
+.pusto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 56px;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.pusto__tytul {
+  max-width: 20em;
+  font: 600 var(--t-28) / 1.15 var(--f-naglowki);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.pusto__tekst {
+  max-width: 30em;
+  margin-top: 12px;
+  color: var(--cichy);
+  text-wrap: pretty;
+}
+
+.pusto .przycisk {
+  margin-top: 28px;
+}
+
+@media (max-width: 999px) {
+  .katalog .sekcja__glowka {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 759px) {
+  .katalog {
+    padding-top: 24px;
+  }
+
+  .katalog__narzedzia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .katalog__filtry {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  /* Każdy rząd filtrów w osobnym wierszu, ale nie szerszy od strony: pigułki zawijają się,
+     zamiast wypychać dokument w bok (cztery kategorie mają ok. 450 px, telefon 335 px). */
+  .katalog__filtry .pigulki {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .pusto {
+    padding: 32px 24px;
+  }
+}

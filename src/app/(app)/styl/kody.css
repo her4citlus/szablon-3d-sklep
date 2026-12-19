@@ -1,0 +1,41 @@
+/* Kod na darmową dostawę w boku formularza zamówienia („Mam kod”) */
+
+.kod-rabatowy {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linia);
+}
+
+.kod-rabatowy__rzad {
+  display: flex;
+  gap: 8px;
+}
+
+.kod-rabatowy__wpis {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kod-rabatowy__przycisk {
+  flex: 0 0 auto;
+}
+
+.kod-rabatowy__przycisk[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.kod-rabatowy--zastosowany {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.kod-rabatowy__dopisek {
+  color: var(--cichy);
+  font-size: var(--t-13);
+}

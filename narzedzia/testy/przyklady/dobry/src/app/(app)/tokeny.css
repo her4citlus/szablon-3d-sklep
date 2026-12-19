@@ -1,0 +1,12 @@
+/* Plik tokenów: jedyne miejsce na surowe kolory i definicję akcentu. */
+:root {
+  --tlo: #F3F1EA;
+  --tusz: #17181C;
+  --akcent: #FF5B24;
+  --tlo-przycisku: var(--akcent);
+}
+
+[data-motyw='nocny'] {
+  --tlo: #0B0E14;
+  --akcent: #FFC421;
+}

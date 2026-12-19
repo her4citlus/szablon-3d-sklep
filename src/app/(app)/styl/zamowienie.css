@@ -1,0 +1,429 @@
+/* Zamówienie: formularz z podsumowaniem obok oraz strona potwierdzenia. */
+
+.zamowienie {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  column-gap: calc(var(--rynna) * 3);
+}
+
+.zamowienie__pola {
+  display: grid;
+  gap: 48px;
+}
+
+.zamowienie__sekcja {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zamowienie__naglowek {
+  margin-bottom: 20px;
+  padding: 0;
+  font: 600 var(--t-20) / 1.3 var(--f-naglowki);
+  letter-spacing: -0.01em;
+}
+
+/* Wybór jednej opcji: wiersz z polem radio, opisem i ceną */
+
+.wybor {
+  display: grid;
+  gap: 8px;
+}
+
+.wybor__opcja {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: var(--r-pole);
+  background: var(--powierzchnia);
+  box-shadow: inset 0 0 0 1px var(--obrys-pola);
+  cursor: pointer;
+}
+
+.wybor__opcja:hover {
+  box-shadow: inset 0 0 0 1px var(--tusz);
+}
+
+.wybor__opcja:has(.wybor__znak:checked) {
+  box-shadow: inset 0 0 0 2px var(--tusz);
+}
+
+.wybor__opcja:has(.wybor__znak:focus-visible) {
+  outline: 2px solid var(--pierscien);
+  outline-offset: 2px;
+}
+
+.wybor__znak,
+.zgoda__znak {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--tusz);
+}
+
+.wybor__znak:focus-visible {
+  outline: none;
+}
+
+.wybor__opis {
+  display: grid;
+}
+
+.wybor__nazwa {
+  font-weight: 600;
+}
+
+.wybor__dopisek {
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.wybor__bok {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wybor + .formularz__blad {
+  margin-top: 8px;
+}
+
+/* Pole na pełną szerokość kolumny, jak pozostałe pola formularza. */
+.zamowienie__punkt {
+  margin-top: 20px;
+}
+
+/* Bok: podsumowanie, zgoda i przycisk */
+
+.zamowienie__bok {
+  position: sticky;
+  top: calc(var(--naglowek) + 24px);
+  padding: 28px;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.zamowienie__glowka-boku {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.zamowienie__glowka-boku .zamowienie__naglowek {
+  margin-bottom: 8px;
+}
+
+.zamowienie__cicho {
+  padding: 20px 0;
+  color: var(--cichy);
+}
+
+.zamowienie__razem {
+  font-size: var(--t-20);
+  line-height: 1.3;
+}
+
+.rzeczy__wiersz {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linia);
+}
+
+.rzeczy--same-nazwy {
+  border-top: 1px solid var(--linia);
+}
+
+.rzeczy--same-nazwy .rzeczy__wiersz {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.rzeczy__kafel {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-pole);
+  background: var(--powierzchnia);
+}
+
+.rzeczy__kafel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rzeczy__nazwa {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rzeczy__wybor {
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.zgoda {
+  margin-top: 24px;
+}
+
+/* Bok formularza: pod kwotami kod na dostawę, termin wysyłki i zgoda to kolejne wiersze jednej
+   listy — ten sam odstęp i ta sama kreska między nimi. */
+.zamowienie__bok .kod-rabatowy,
+.zamowienie__bok [data-termin-wysylki],
+.zamowienie__bok .zgoda {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--linia);
+}
+
+.zamowienie__bok > section + * {
+  margin-top: 14px;
+}
+
+.zamowienie__bok .zgoda {
+  padding-bottom: 0;
+}
+
+.zgoda__etykieta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.zgoda__znak {
+  margin-top: 2px;
+}
+
+.zgoda .formularz__blad {
+  margin-top: 6px;
+}
+
+.zamowienie__komunikat .komunikat {
+  margin-top: 16px;
+  background: var(--powierzchnia);
+}
+
+.zamowienie__wyslij {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.zamowienie__wyslij[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.zamowienie__dopisek {
+  margin: 12px 0 0;
+}
+
+.zamowienie__pusty {
+  min-height: 320px;
+  max-width: 40em;
+}
+
+.zamowienie__pusty-komunikat {
+  margin-bottom: auto;
+  background: var(--powierzchnia);
+}
+
+.zamowienie__pusty .odnosnik {
+  margin-top: 16px;
+}
+
+/* Potwierdzenie zamówienia: po lewej stan i dane, po prawej rzeczy z kwotami — jak bok
+   formularza zamówienia (ten sam kafel), żeby prawa połowa ekranu nie stała pusta. */
+
+.potwierdzenie {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "glowne bok"
+    "dalej bok";
+  align-items: start;
+  column-gap: calc(var(--rynna) * 3);
+}
+
+.potwierdzenie__glowne {
+  grid-area: glowne;
+  min-width: 0;
+}
+
+.potwierdzenie__glowne > section {
+  margin-top: 48px;
+}
+
+.potwierdzenie__bok {
+  grid-area: bok;
+  position: sticky;
+  top: calc(var(--naglowek) + 24px);
+  padding: 28px;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.potwierdzenie__bok .rzeczy--same-nazwy {
+  border-top-color: color-mix(in srgb, var(--linia) 70%, var(--tusz));
+}
+
+.potwierdzenie__bok .rzeczy__wiersz,
+.potwierdzenie__bok .konto__suma-razem {
+  border-color: color-mix(in srgb, var(--linia) 70%, var(--tusz));
+}
+
+.potwierdzenie .konto__podtytul {
+  margin-bottom: 16px;
+}
+
+.potwierdzenie__dalej {
+  grid-area: dalej;
+}
+
+/* Kroki realizacji: Opłacone → W druku → Wysłane. Zrobione kroki mają pełną kreskę w tuszu,
+   bieżący jest pogrubiony; kolor nie jest jedynym nośnikiem (aria-current, grubość tekstu). */
+
+.etapy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 36em;
+  margin-bottom: 40px;
+  counter-reset: etap;
+}
+
+.etapy__krok {
+  padding-top: 12px;
+  border-top: 4px solid var(--linia);
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.4;
+  counter-increment: etap;
+}
+
+.etapy__krok::before {
+  content: counter(etap) ". ";
+}
+
+.etapy__krok--zrobiony {
+  border-top-color: var(--tusz);
+  color: var(--tusz);
+}
+
+.etapy__krok[aria-current="step"] {
+  font-weight: 700;
+}
+
+.dane--kopiowane > div {
+  align-items: center;
+}
+
+.potwierdzenie__uwaga {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.potwierdzenie__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.potwierdzenie__dalej {
+  margin-top: 48px;
+}
+
+/* Wartość z przyciskiem „Kopiuj” w jednym wierszu danych */
+
+.dane--kopiowane dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.kopiuj {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.kopiuj__stan {
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+@media (max-width: 999px) {
+  .zamowienie {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+  }
+
+  .zamowienie__bok {
+    position: static;
+  }
+
+  .potwierdzenie {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "glowne"
+      "bok"
+      "dalej";
+    row-gap: 48px;
+  }
+
+  .potwierdzenie__bok {
+    position: static;
+  }
+
+  .potwierdzenie__dalej {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  .zamowienie__pola {
+    gap: 40px;
+  }
+
+  .zamowienie__bok,
+  .potwierdzenie__bok {
+    padding: 20px;
+  }
+
+  .wybor__opcja {
+    padding: 12px;
+    column-gap: 12px;
+  }
+}
+
+/* Cena dostawy wyzerowana przez próg albo kod: stara cena przekreślona nad nową. */
+.cena-dostawy {
+  display: inline-grid;
+  justify-items: end;
+  line-height: 1.3;
+}
+
+.cena-dostawy__przed {
+  color: var(--cichy);
+  font-size: var(--t-13);
+  font-weight: 400;
+}

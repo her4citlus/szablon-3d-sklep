@@ -1,0 +1,58 @@
+# zależności
+/node_modules
+/.pnp
+.pnp.js
+
+# testy
+/coverage
+.playwright
+playwright-report/
+test-results/
+blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# next.js
+/.next/
+/out/
+/build
+
+# baza danych (SQLite) i pliki pomocnicze bazy
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+
+# kopie zapasowe (pnpm backup) — zawierają dane klientów
+/kopie/
+
+# pliki wgrane przez panel (zdjęcia, modele 3D)
+/public/media
+/public/modele3d
+
+# zmienne środowiskowe (wzór w .env.example)
+.env*
+!.env.example
+
+# robocze pliki narzędzi
+/narzedzia/_robocze
+
+# różne
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# logi i ustawienia lokalne edytora oraz asystenta
+*.log
+.claude/
+.idea/
+
+# Pliki z formularza „Druk z Twojego pliku” (dane klientów)
+/dane/zapytania-o-druk

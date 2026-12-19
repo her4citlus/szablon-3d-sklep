@@ -1,0 +1,12 @@
+.baner { background: linear-gradient(90deg, red, blue); }
+.tytul { text-shadow: 0 1px 2px #000; }
+.szklo { backdrop-filter: blur(8px); }
+.mgla { filter: blur(4px); }
+.link { color: var(--akcent); }
+.ramka { border-color: #2F5BFF; }
+.ruch { transition: background-color 200ms ease; }
+h1 { font-family: 'Comic Neue', cursive; }
+h2 { font-family: "Inter", sans-serif; }
+@keyframes pulsuj { 50% { width: 20px; } }
+.alias { --moj-kolor: var(--akcent); }
+.uzycie-aliasu { color: var(--moj-kolor); }

@@ -1,0 +1,198 @@
+{
+  "sklep": {
+    "nazwa": "Warstwa",
+    "podpis": "Pracownia druku 3D",
+    "opis": "Rzeczy na biurko i do domu, drukowane na zamówienie w wybranym kolorze.",
+    "motyw": "jasny",
+    "akcent": "#FF5B24",
+    "waluta": "PLN",
+    "czasRealizacjiDni": [3, 5],
+    "email": "kontakt@example.com",
+    "discord": "",
+    "instagram": "",
+    "czasOdpowiedzi": "zwykle w ciągu jednego dnia roboczego",
+    "sprzedawca": {
+      "nazwa": "Perun Przykładowy — dane przykładowe",
+      "nip": "",
+      "ulica": "ul. Przykładowa 1",
+      "kodPocztowy": "00-000",
+      "miasto": "Przykładowo"
+    },
+    "zwroty": { "dniNaOdstapienie": 14, "kosztOdeslania": "klient", "adres": "" }
+  },
+  "filamenty": [
+    { "id": "terakota", "nazwa": "Terakota", "hex": "#D9653B", "material": "PLA mat" },
+    { "id": "szalwia", "nazwa": "Szałwia", "hex": "#8FAE8B", "material": "PLA mat" },
+    { "id": "musztarda", "nazwa": "Musztarda", "hex": "#E9B520", "material": "PLA mat" },
+    { "id": "grafit", "nazwa": "Grafit", "hex": "#2B2E35", "material": "PLA mat" },
+    { "id": "blekit", "nazwa": "Błękit", "hex": "#3F8CFF", "material": "PLA" },
+    { "id": "pomarancz", "nazwa": "Pomarańcz", "hex": "#FF5A1F", "material": "PLA" },
+    { "id": "kreda", "nazwa": "Kreda", "hex": "#ECE8DF", "material": "PLA mat" },
+    { "id": "fiolet", "nazwa": "Fiolet", "hex": "#7B5CD6", "material": "PLA" },
+    { "id": "mieta", "nazwa": "Mięta", "hex": "#9FE0C5", "material": "PLA mat" },
+    { "id": "roz", "nazwa": "Róż", "hex": "#FF8FB8", "material": "PLA" },
+    { "id": "czerwien", "nazwa": "Czerwień", "hex": "#D8322F", "material": "PLA" },
+    { "id": "czern", "nazwa": "Czerń", "hex": "#16171A", "material": "PETG" }
+  ],
+  "kategorie": [
+    { "slug": "na-biurko", "nazwa": "Na biurko", "opis": "Porządek w kablach, długopisach i słuchawkach." },
+    { "slug": "do-domu", "nazwa": "Do domu", "opis": "Wazony, doniczki i pudełka, które nie udają ceramiki." },
+    { "slug": "drobiazgi", "nazwa": "Drobiazgi", "opis": "Małe rzeczy do kluczy i kieszeni." }
+  ],
+  "produkty": [
+    {
+      "slug": "wazon-spirala",
+      "nazwa": "Wazon Spirala",
+      "kategoria": "do-domu",
+      "cenaGrosze": 8900,
+      "krotko": "Skręcony wazon drukowany jedną ciągłą ścianką. Do suchych bukietów.",
+      "opis": "Dwanaście płatków obraca się o ćwierć obrotu na całej wysokości, więc wazon z każdej strony wygląda trochę inaczej. Drukujemy go w trybie wazy: jedna nieprzerwana ścianka, bez szwu. Nie jest wodoszczelny, więc sprawdza się przy suszonych trawach i gałązkach albo jako osłona na szklany wkład.",
+      "material": "PLA mat",
+      "wymiaryMm": [88, 88, 180],
+      "wagaG": 95,
+      "czasDrukuH": 6,
+      "warstwaMm": 0.2,
+      "kolory": ["terakota", "kreda", "szalwia", "grafit", "musztarda"],
+      "rozmiary": [
+        { "id": "m", "nazwa": "18 cm", "doplataGrosze": 0 },
+        { "id": "l", "nazwa": "24 cm", "doplataGrosze": 3000 }
+      ],
+      "nowosc": true
+    },
+    {
+      "slug": "doniczka-lowpoly",
+      "nazwa": "Doniczka Faseta",
+      "kategoria": "do-domu",
+      "cenaGrosze": 5900,
+      "krotko": "Osłonka z trójkątnych ścianek na doniczkę 9 cm.",
+      "opis": "Geometryczna osłonka, w której zmieści się standardowa doniczka produkcyjna o średnicy 9 cm. Dno jest pełne, więc woda zostaje w środku. Matowy filament ukrywa warstwy i dobrze znosi parapet po słonecznej stronie.",
+      "material": "PLA mat",
+      "wymiaryMm": [110, 109, 95],
+      "wagaG": 110,
+      "czasDrukuH": 5,
+      "warstwaMm": 0.2,
+      "kolory": ["szalwia", "kreda", "terakota", "grafit", "mieta"],
+      "rozmiary": [
+        { "id": "s", "nazwa": "na doniczkę 9 cm", "doplataGrosze": 0 },
+        { "id": "m", "nazwa": "na doniczkę 12 cm", "doplataGrosze": 2000 }
+      ],
+      "nowosc": false
+    },
+    {
+      "slug": "organizer-plaster",
+      "nazwa": "Organizer Plaster",
+      "kategoria": "na-biurko",
+      "cenaGrosze": 7900,
+      "krotko": "Siedem sześciokątnych przegród różnej wysokości na długopisy, pędzle i narzędzia.",
+      "opis": "Siedem tub połączonych w plaster miodu. Wysokie z tyłu trzymają długie rzeczy, niskie z przodu mieszczą gumki, spinacze i pendrive'y. Wspólne dno o grubości 2 mm sprawia, że organizer się nie przewraca, nawet gdy jedna przegroda jest pełna.",
+      "material": "PLA mat",
+      "wymiaryMm": [112, 108, 110],
+      "wagaG": 160,
+      "czasDrukuH": 8,
+      "warstwaMm": 0.2,
+      "kolory": ["musztarda", "grafit", "kreda", "blekit", "roz"],
+      "rozmiary": [],
+      "nowosc": true
+    },
+    {
+      "slug": "stojak-sluchawki",
+      "nazwa": "Stojak na słuchawki Łuk",
+      "kategoria": "na-biurko",
+      "cenaGrosze": 11900,
+      "krotko": "Wygięty stojak z szerokim siodłem, które nie odkształca pałąka.",
+      "opis": "Słuchawki wiszą na siodle o szerokości 9 cm, więc nacisk rozkłada się na cały pałąk. Podstawa ma 12 cm średnicy i miejsce na dociążenie monetami lub stalową podkładką, którą wkładamy przed wysyłką. Drukowany z PETG, bo ten materiał lepiej znosi codzienne zdejmowanie i odkładanie.",
+      "material": "PETG",
+      "wymiaryMm": [120, 120, 241],
+      "wagaG": 240,
+      "czasDrukuH": 11,
+      "warstwaMm": 0.2,
+      "kolory": ["grafit", "kreda", "czern", "blekit"],
+      "rozmiary": [],
+      "nowosc": false
+    },
+    {
+      "slug": "podstawka-telefon",
+      "nazwa": "Podstawka pod telefon Klin",
+      "kategoria": "na-biurko",
+      "cenaGrosze": 3900,
+      "krotko": "Telefon stoi pod kątem do rozmów wideo, kabel przechodzi przez wycięcie.",
+      "opis": "Jedna bryła bez ruchomych części. Oparcie trzyma telefon pod kątem 65°, próg ma 14 mm, więc wejdzie też telefon w grubym etui. W półce jest wycięcie na kabel, dzięki czemu można ładować w pionie.",
+      "material": "PLA",
+      "wymiaryMm": [80, 78, 92],
+      "wagaG": 70,
+      "czasDrukuH": 3,
+      "warstwaMm": 0.2,
+      "kolory": ["blekit", "pomarancz", "grafit", "kreda", "fiolet", "mieta"],
+      "rozmiary": [
+        { "id": "telefon", "nazwa": "telefon", "doplataGrosze": 0 },
+        { "id": "tablet", "nazwa": "tablet", "doplataGrosze": 2500 }
+      ],
+      "nowosc": false
+    },
+    {
+      "slug": "brelok-hex",
+      "nazwa": "Brelok Heks",
+      "kategoria": "drobiazgi",
+      "cenaGrosze": 1500,
+      "krotko": "Sześciokątny brelok z wypukłym wzorem. Kółko w komplecie.",
+      "opis": "Mały, lekki i trudny do zgubienia. Wzór jest wypukły, więc łatwo wyczuć go w kieszeni. Wysyłamy ze stalowym kółkiem 25 mm. Na odwrocie możemy wydrukować krótki napis, np. imię: wpisz go w polu nad przyciskiem „Dodaj do koszyka”. Każdy brelok z innym napisem dodaj do koszyka osobno.",
+      "material": "PLA",
+      "wymiaryMm": [39, 44.7, 4.8],
+      "wagaG": 6,
+      "czasDrukuH": 0.5,
+      "warstwaMm": 0.16,
+      "kolory": ["pomarancz", "blekit", "fiolet", "czerwien", "musztarda", "roz", "grafit"],
+      "rozmiary": [],
+      "nowosc": true,
+      "napis": { "etykieta": "Napis na odwrocie", "limitZnakow": 10, "doplataGrosze": 300 }
+    },
+    {
+      "slug": "podkladki-hex",
+      "nazwa": "Podkładki Ul, 4 szt.",
+      "kategoria": "do-domu",
+      "cenaGrosze": 4900,
+      "krotko": "Cztery sześciokątne podkładki z rantem, który zatrzymuje krople.",
+      "opis": "Komplet czterech podkładek pod kubki i szklanki. Wypukły rant zatrzymuje skropliny, a wzór plastra miodu sprawia, że szkło nie przykleja się do podkładki. Sześciokąty można zestawić w jedną większą podstawkę pod dzbanek.",
+      "material": "PLA mat",
+      "wymiaryMm": [100, 87, 4],
+      "wagaG": 88,
+      "czasDrukuH": 4,
+      "warstwaMm": 0.2,
+      "kolory": ["kreda", "grafit", "terakota", "szalwia"],
+      "rozmiary": [],
+      "nowosc": false
+    },
+    {
+      "slug": "pudelko-zakrecane",
+      "nazwa": "Pudełko Gwint",
+      "kategoria": "do-domu",
+      "cenaGrosze": 4500,
+      "krotko": "Zakręcane pudełko z radełkowaną pokrywką na drobiazgi.",
+      "opis": "Gwint jest drukowany razem z pudełkiem i pracuje gładko od pierwszego zakręcenia. Radełkowana pokrywka daje pewny chwyt. Mieści śrubki, koraliki, kostki do gry albo słuchawki douszne.",
+      "material": "PLA",
+      "wymiaryMm": [70, 70, 60],
+      "wagaG": 75,
+      "czasDrukuH": 4,
+      "warstwaMm": 0.16,
+      "kolory": ["fiolet", "pomarancz", "blekit", "grafit", "kreda", "mieta"],
+      "rozmiary": [
+        { "id": "s", "nazwa": "70 mm", "doplataGrosze": 0 },
+        { "id": "m", "nazwa": "100 mm", "doplataGrosze": 2000 }
+      ],
+      "nowosc": false
+    }
+  ],
+  "dostawy": [
+    { "id": "paczkomat", "nazwa": "InPost Paczkomat", "cenaGrosze": 1699, "czas": "1–2 dni robocze", "wymagaPunktu": true },
+    { "id": "kurier", "nazwa": "Kurier InPost", "cenaGrosze": 1999, "czas": "1–2 dni robocze", "wymagaPunktu": false },
+    { "id": "odbior", "nazwa": "Odbiór osobisty", "cenaGrosze": 0, "czas": "po umówieniu", "miejsce": "Przykładowo, ul. Przykładowa 1 (adres przykładowy)", "wymagaPunktu": false }
+  ],
+  "darmowaDostawaOdGroszy": 25000,
+  "pytania": [
+    { "pytanie": "Ile czeka się na zamówienie?", "odpowiedz": "Każdą rzecz drukujemy po złożeniu zamówienia. Przewidywany dzień wysyłki pokazujemy w formularzu zamówienia, zanim zapłacisz. Przy większych zamówieniach podajemy termin w wiadomości." },
+    { "pytanie": "Czy kolor na żywo będzie taki jak na ekranie?", "odpowiedz": "Bardzo zbliżony. Próbki na stronie pochodzą ze zdjęć szpul, ale ekrany różnią się ustawieniami. Jeśli zależy Ci na dopasowaniu do konkretnego koloru, napisz, a wyślemy zdjęcie wydruku przed wysyłką." },
+    { "pytanie": "Czy widać warstwy druku?", "odpowiedz": "Tak, z bliska widać poziome linie o wysokości 0,16–0,2 mm. To cecha druku 3D, nie wada. Matowe filamenty ukrywają je najlepiej." },
+    { "pytanie": "Czy mogę zamówić wydruk z własnego pliku?", "odpowiedz": "Tak. Prześlij plik STL lub 3MF przez formularz „Druk z Twojego pliku” i napisz, w jakim kolorze ma być wydruk. Odpowiemy e-mailem z ceną i terminem." },
+    { "pytanie": "Jak mogę zwrócić zamówienie?", "odpowiedz": "Możesz odstąpić od umowy bez podania przyczyny — termin i adres do odesłania są na stronie Zwroty i reklamacje. Prawo odstąpienia może nie dotyczyć rzeczy wykonanych według Twoich wskazań, na przykład breloków z własnym napisem i wydruków z Twojego pliku." }
+  ]
+}

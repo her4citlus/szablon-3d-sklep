@@ -1,0 +1,364 @@
+/* Klocki wspólne: przyciski, pigułki filtrów, próbki filamentu, segmenty, licznik ilości, harmonijka. */
+
+/* Przyciski */
+
+.przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--r-pole);
+  font: 600 var(--t-16) / 1.2 var(--f-tekst);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.przycisk:active {
+  transform: scale(0.98);
+}
+
+.przycisk--duzy {
+  min-height: 56px;
+}
+
+.przycisk-glowny {
+  background: var(--akcent);
+  color: var(--na-akcencie);
+}
+
+/* Najazd odsuwa akcent od koloru tekstu (tokeny.css: --akcent-najazd), więc kontrast rośnie,
+   a nie spada — na kobalcie z białym tekstem dawny odcień miał tylko ok. 4,4:1. */
+.przycisk-glowny:hover {
+  background: var(--akcent-najazd);
+}
+
+/* Przycisk chwilowo nieaktywny (`aria-disabled` zostawia go w kolejności Tab): wszędzie wygląda
+   tak samo — także na stronie produktu, gdy wariant jest niedostępny. */
+.przycisk:disabled,
+.przycisk[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.przycisk:disabled:active,
+.przycisk[aria-disabled='true']:active {
+  transform: none;
+}
+
+.przycisk-glowny[aria-disabled='true']:hover {
+  background: var(--akcent);
+}
+
+.przycisk--tusz {
+  background: var(--tusz);
+  color: var(--tlo);
+}
+
+.przycisk--tusz:hover {
+  background: color-mix(in srgb, var(--tusz) 84%, var(--tlo));
+}
+
+.przycisk--papier {
+  background: var(--tlo);
+  color: var(--tusz);
+}
+
+.przycisk--papier:hover {
+  background: color-mix(in srgb, var(--tlo) 88%, var(--tusz));
+}
+
+.przycisk--kafel {
+  background: var(--kafel);
+  color: var(--tusz);
+}
+
+.przycisk--kafel:hover {
+  background: color-mix(in srgb, var(--kafel) 90%, var(--tusz));
+}
+
+.przycisk__dopisek {
+  font-weight: 500;
+}
+
+.przycisk__dopisek::before {
+  content: "·";
+  margin-right: 10px;
+}
+
+/* Pigułki filtrów */
+
+.pigulki {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pigulka {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-kolo);
+  background: var(--kafel);
+  font-weight: 500;
+}
+
+.pigulka:hover {
+  background: color-mix(in srgb, var(--kafel) 90%, var(--tusz));
+}
+
+.filtr[aria-current="true"] {
+  background: var(--akcent);
+  color: var(--na-akcencie);
+}
+
+/* Druga grupa filtrów obok pierwszej: wybór pokazuje tusz, żeby akcent miała tylko jedna pigułka. */
+.filtr--drugi[aria-current="true"] {
+  background: var(--tusz);
+  color: var(--tlo);
+}
+
+/* Próbki filamentu: przyciski z aria-pressed (kontrakt w docs/TESTY.md) */
+
+.etykieta {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.etykieta strong {
+  color: var(--tusz);
+  font-weight: 600;
+}
+
+.probki__rzad {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -6px;
+}
+
+.probka {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Obrys fokusu biegnie po okręgu tuż za obwódką wyboru. */
+.probka:focus-visible {
+  outline-offset: 1px;
+}
+
+.probka__kolo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--kolor);
+  box-shadow: inset 0 0 0 1px var(--obrys-probki);
+  transition: transform 150ms ease-out;
+}
+
+.probka:hover .probka__kolo {
+  transform: scale(1.08);
+}
+
+/* Kolor „chwilowo brak”: próbka zostaje, ale jest przygaszona i przekreślona; nie reaguje na wskaźnik. */
+.probka[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.probka[aria-disabled="true"] .probka__kolo {
+  opacity: 0.45;
+}
+
+.probka[aria-disabled="true"]:hover .probka__kolo {
+  transform: none;
+}
+
+.probka[aria-disabled="true"]::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tusz);
+  box-shadow: 0 0 0 1px var(--tlo);
+  transform: rotate(-45deg);
+}
+
+.probki__brak {
+  margin-top: 4px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+/* Obwódka wyboru w kolorze akcentu, przyciemnionym w tokenach do kontrastu 3:1 z tłem. */
+.probka[aria-pressed="true"] .probka__kolo {
+  box-shadow: inset 0 0 0 1px var(--obrys-probki), 0 0 0 3px var(--tlo), 0 0 0 5px var(--pierscien);
+}
+
+/* Segmenty: przyciski z aria-pressed — rozmiar, przełącznik sceny */
+
+.segmenty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segment {
+  border-radius: var(--r-pole);
+  cursor: pointer;
+}
+
+.segment__tekst {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--r-pole);
+  background: var(--kafel);
+  font-weight: 500;
+}
+
+.segment__doplata {
+  color: var(--cichy);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.segment:hover .segment__tekst {
+  background: color-mix(in srgb, var(--kafel) 90%, var(--tusz));
+}
+
+.segment[aria-pressed="true"] .segment__tekst {
+  background: var(--tusz);
+  color: var(--tlo);
+}
+
+.segment[aria-pressed="true"] .segment__tekst .segment__doplata {
+  color: inherit;
+}
+
+
+/* Licznik ilości */
+
+.ilosc {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(28px, auto) 44px;
+  align-items: center;
+  height: 56px;
+  padding-inline: 4px;
+  border-radius: var(--r-pole);
+  background: var(--kafel);
+}
+
+.ilosc--mala {
+  height: 44px;
+  padding-inline: 0;
+}
+
+.ilosc__przycisk {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.ilosc__przycisk:hover {
+  background: color-mix(in srgb, var(--kafel) 88%, var(--tusz));
+}
+
+.ilosc__przycisk[aria-disabled='true'] {
+  color: var(--cichy);
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+}
+
+.ilosc__liczba {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Na stronie produktu liczba jest polem do wpisania; wygląda tak samo jak sama liczba. */
+input.ilosc__liczba {
+  width: 3ch;
+  min-width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  appearance: textfield;
+}
+
+/* Harmonijka (details) */
+
+.harmonijka {
+  border-top: 1px solid var(--linia);
+}
+
+.harmonijka__pozycja {
+  border-bottom: 1px solid var(--linia);
+}
+
+.harmonijka__tytul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 60px;
+  padding: 16px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.harmonijka__tytul::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus zmienia się w minus (pionowa kreska znika). Obrót o 45° dawał „×”, które czyta się
+   jak „zamknij” albo „usuń”, a nie „zwiń”. */
+.harmonijka__tytul .ikona path:last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--ruch);
+}
+
+.harmonijka__pozycja[open] > .harmonijka__tytul .ikona path:last-child {
+  transform: scaleY(0);
+}
+
+.harmonijka__tresc {
+  padding: 0 44px 24px 0;
+  color: var(--cichy);
+  text-wrap: pretty;
+}
+
+.harmonijka--duza .harmonijka__tytul {
+  min-height: 72px;
+  padding: 20px 0;
+  font: 600 var(--t-20) / 1.3 var(--f-naglowki);
+  letter-spacing: -0.01em;
+}
+
+.harmonijka--duza .harmonijka__tresc {
+  max-width: 34em;
+  padding-bottom: 28px;
+}

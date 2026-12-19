@@ -1,0 +1,18 @@
+// Własny napis klienta pod nazwą produktu: podsumowanie zamówienia i kolejka druku
+// (`src/panel/zamowienie/NapisPozycji.tsx`). Tylko istniejące zmienne panelu.
+
+.sklep-napis {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--theme-elevation-600);
+
+  &__tekst {
+    font-weight: 700;
+    color: var(--theme-text);
+    overflow-wrap: anywhere;
+    // Cudzysłowy polskie zamiast domyślnych przeglądarki.
+    quotes: '„' '”';
+  }
+}

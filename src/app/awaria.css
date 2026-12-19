@@ -1,0 +1,61 @@
+/*
+ * Strona awarii całego układu (global-error.tsx). Zastępuje układ sklepu, więc nie ma tokenów,
+ * czcionek ani motywu — tylko kolory systemowe i czcionka systemowa. Klasy z własnym
+ * przedrostkiem, bo ten sam plik obejmuje też panel.
+ */
+.awaria {
+  color-scheme: light dark;
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+}
+
+.awaria__ramka {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.awaria__tytul {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.awaria__tekst {
+  max-width: 30em;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+}
+
+.awaria__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.awaria__przycisk {
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid CanvasText;
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.awaria__przycisk--glowny {
+  background: CanvasText;
+  color: Canvas;
+}
+
+.awaria__przycisk:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}

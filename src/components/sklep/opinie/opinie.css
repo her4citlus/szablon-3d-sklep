@@ -1,0 +1,193 @@
+/* Opinie kupujących: sekcja na stronie produktu i „Oceń zakup” na stronie zamówienia.
+   Tylko zmienne z tokeny.css (bez nowych kolorów i krojów). Gwiazdki pełne w kolorze
+   --pierscien (akcent przyciemniony do co najmniej 3:1 względem tła), puste w kolorze linii. */
+
+.gwiazdki {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gwiazdki__znaki {
+  color: var(--linia);
+  font-size: var(--t-16);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gwiazdki__pelne {
+  color: var(--pierscien);
+}
+
+/* ── Strona produktu ─────────────────────────────────────────────────────── */
+
+.opinie__podsumowanie {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.opinie__srednia {
+  font: 700 var(--t-28) / 1 var(--f-naglowki);
+  letter-spacing: -0.02em;
+}
+
+.opinie__ile {
+  color: var(--cichy);
+}
+
+.opinie__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: var(--rynna);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opinia {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.opinia__glowka {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.opinia__podpis {
+  font-weight: 600;
+}
+
+.opinia__data {
+  color: var(--cichy);
+  font-size: var(--t-13);
+}
+
+.opinia__tresc {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.opinia__odpowiedz {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--linia);
+  border-radius: 0 var(--r-pole) var(--r-pole) 0;
+  background: var(--powierzchnia);
+}
+
+.opinia__odpowiedz-tytul {
+  margin: 0;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  font-weight: 600;
+}
+
+.opinie__dopisek {
+  max-width: 44em;
+  margin-top: 20px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+}
+
+.opinie__dopisek + .opinie__dopisek {
+  margin-top: 4px;
+}
+
+/* ── Strona zamówienia: „Oceń zakup” ─────────────────────────────────────── */
+
+.ocen-zakup {
+  scroll-margin-top: calc(var(--naglowek) + 16px);
+}
+
+.ocen-zakup__wstep {
+  max-width: 40em;
+  margin-bottom: 16px;
+  color: var(--cichy);
+}
+
+.ocen-zakup__lista {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ocen-zakup__pozycja {
+  padding: 20px;
+  border: 1px solid var(--linia);
+  border-radius: var(--r-kafel);
+  background: var(--powierzchnia);
+}
+
+.ocen-zakup__wystawiona {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+
+.ocena-wybor {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ocena-wybor__gwiazdki {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ocena-wybor__gwiazdka {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pole);
+  color: var(--linia);
+  font-size: var(--t-28);
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--ruch);
+}
+
+.ocena-wybor__gwiazdka--pelna {
+  color: var(--pierscien);
+}
+
+/* Pole wyboru niewidoczne, ale osiągalne klawiaturą; obwódka fokusu na gwiazdce. */
+.ocena-wybor__pole {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ocena-wybor__gwiazdka:has(.ocena-wybor__pole:focus-visible) {
+  outline: 2px solid var(--tusz);
+  outline-offset: 2px;
+}
+
+.ocena-wybor__opis {
+  margin-left: 8px;
+  color: var(--cichy);
+}
+
+.opinia-formularz .formularz__akcje {
+  justify-content: flex-start;
+}

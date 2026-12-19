@@ -1,0 +1,386 @@
+/* Szerokości: progi 1199, 999, 899 i 759 px oraz ograniczony ruch. Importowany jako ostatni. */
+
+@media (max-width: 1199px) {
+  .nawigacja {
+    gap: 24px;
+  }
+
+  .produkt {
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 999px) {
+  .siatka {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Rząd „Zobacz też” przy trzech kolumnach pokazuje trzy karty, nie trzy i jedną. */
+  .siatka--rzad > li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .gora__opis {
+    font-size: var(--t-16);
+    line-height: 1.5;
+  }
+
+  .gora__podpis {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gora__link {
+    text-align: left;
+  }
+
+  .pas {
+    padding: 40px;
+  }
+
+  .pas__tekst {
+    font-size: var(--t-16);
+    line-height: 1.5;
+  }
+}
+
+/* Poniżej 900 px strona produktu układa się w jedną kolumnę i dostaje dolny pasek zakupu. */
+
+@media (max-width: 899px) {
+  /* Wąski pasek: nawigacja stoi w środku wolnego miejsca, nie w środku okna, żeby nie kleiła się do logo. */
+  .naglowek__ramka {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nawigacja {
+    justify-self: center;
+    gap: 20px;
+  }
+
+  .produkt {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    padding-top: 20px;
+  }
+
+  .scena {
+    position: relative;
+    top: auto;
+  }
+
+  .scena__kafel {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pasek-zakupu {
+    display: grid;
+  }
+
+  /* Stopka nie chowa się pod dolnym paskiem zakupu. */
+  body:has(.pasek-zakupu) {
+    padding-bottom: 84px;
+  }
+
+  /* Fokus nie chowa się pod dolnym paskiem zakupu, gdy pasek jest na ekranie (WCAG 2.4.11). */
+  html:has(.pasek-zakupu[data-widoczny]) {
+    scroll-padding-bottom: 96px;
+  }
+}
+
+@media (max-width: 759px) {
+  .naglowek__ramka {
+    grid-template-columns: 1fr auto;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .menu-przycisk {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nawigacja {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    display: none;
+    justify-self: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--margines) 16px;
+    border-bottom: 1px solid var(--linia);
+    background: var(--tlo);
+  }
+
+  .nawigacja[data-otwarta] {
+    display: flex;
+  }
+
+  .nawigacja a {
+    min-height: 48px;
+    font-size: var(--t-20);
+  }
+
+  .naglowek__konto {
+    display: none;
+  }
+
+  .nawigacja .nawigacja__konto {
+    display: inline-flex;
+    margin-top: 8px;
+    border-top: 1px solid var(--linia);
+    padding-top: 8px;
+  }
+
+  .gora {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 32px;
+    padding-top: 24px;
+  }
+
+  .gora__produkt {
+    grid-column: 1;
+    grid-row: auto;
+    display: block;
+  }
+
+  .gora__tekst {
+    gap: 20px;
+    padding-top: 0;
+  }
+
+  .gora__opis {
+    margin-top: 20px;
+  }
+
+  .plama-akcentu {
+    --proporcja-plamy: 100%;
+  }
+
+  .gora__podpis {
+    gap: 4px;
+    padding-top: 12px;
+  }
+
+  .gora__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    padding-block: 8px;
+    border-top: 1px solid var(--linia);
+  }
+
+  /* Pigułki kategorii zawijają się do kolejnego wiersza (reguła z klocki.css): jeden rząd
+     przewijany w bok był ucięty przy prawej krawędzi bez znaku, że jest dalszy ciąg. */
+
+  .sekcja__glowka {
+    margin-bottom: 20px;
+  }
+
+  .siatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: -32px;
+  }
+
+  .siatka--rzad > li:nth-child(n + 4) {
+    display: contents;
+  }
+
+  .karta {
+    margin-bottom: 32px;
+  }
+
+  .kafel {
+    border-radius: 16px;
+  }
+
+  .kafel__znak {
+    top: 8px;
+    left: 8px;
+  }
+
+  .karta__dol {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .dwudzial {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+
+  .dwudzial__opis {
+    margin-top: 12px;
+  }
+
+  .kroki {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .krok::before {
+    margin-bottom: 12px;
+    font-size: var(--t-28);
+  }
+
+  .kategorie {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .kategoria {
+    aspect-ratio: auto;
+    min-height: 148px;
+    padding: 20px;
+  }
+
+  .kategoria__nazwa {
+    font-size: var(--t-28);
+  }
+
+  .kategoria__zdjecie {
+    width: 40%;
+    height: 92%;
+  }
+
+  .pas {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 32px 24px;
+  }
+
+  .pas__akcje {
+    margin-top: 24px;
+  }
+
+  .harmonijka--duza .harmonijka__tytul {
+    min-height: 64px;
+    padding: 16px 0;
+    font-size: 1.125rem;
+  }
+
+  .harmonijka__tresc {
+    padding-right: 0;
+  }
+
+  .stopka {
+    padding-block: 40px 24px;
+  }
+
+  .stopka__siatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stopka__dol {
+    margin-top: 40px;
+  }
+
+  /* Nagłówki zmniejszone do 28–36 px: rozstrzelenie -0,03em skleja litery Bricolage, więc o połowę mniej. */
+  .tytul-sekcji,
+  .strona__tytul,
+  .panel__nazwa,
+  .kategoria__nazwa,
+  .krok::before {
+    letter-spacing: -0.015em;
+  }
+
+  /* Hasło na górze: przy 36 px i niełamliwych spacjach („i do”, „w wybranym”) wychodziło
+     sześć wierszy; 32 px i pełna szerokość kolumny dają cztery (wciąż większe od tytułów sekcji). */
+  .gora__tytul {
+    max-width: none;
+    font-size: 2rem;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  /* Scena na zwykłym marginesie strony (wcześniej 8 px od krawędzi — wyglądała na ucięty kafel). */
+  .scena__kafel {
+    aspect-ratio: 1 / 1;
+  }
+
+  .scena__pasek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  .scena__pasek .przelacznik,
+  .scena__pasek .scena__wskazowka {
+    position: static;
+  }
+
+  .scena__pasek .przelacznik {
+    background: var(--kafel);
+  }
+
+  .scena__pasek .przelacznik .segment:hover .segment__tekst {
+    background: none;
+  }
+
+  .scena__pasek .przelacznik .segment[aria-pressed="true"] .segment__tekst {
+    background: var(--tusz);
+  }
+
+  .kup .przycisk__dopisek {
+    display: none;
+  }
+
+  .panel__nazwa {
+    font-size: 2.25rem;
+    margin-top: 12px;
+  }
+
+  .kup {
+    margin-top: 28px;
+  }
+
+  .szuflada__glowka {
+    padding: 12px 8px 12px 20px;
+  }
+
+  .szuflada__tresc {
+    padding: 0 20px;
+  }
+
+  .szuflada__stopka {
+    padding: 16px 20px 20px;
+  }
+
+  .szuflada__tresc--pusta {
+    padding-bottom: 20px;
+  }
+
+  .pusty {
+    padding: 20px;
+  }
+
+  .pozycja {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .pozycja__kafel {
+    width: 72px;
+    height: 72px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

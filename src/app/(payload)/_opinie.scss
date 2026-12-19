@@ -1,0 +1,89 @@
+// Opinie kupujących w panelu: plakietki stanu, przycisk „Zatwierdź” na liście, gwiazdki oceny,
+// punkt na pulpicie; obok plakietki spraw płatności (ten sam mechanizm podwójnej klasy).
+// Tylko istniejące zmienne panelu (custom.scss) — bez nowych kolorów.
+// Dołączony jednym wierszem w custom.scss.
+
+// Podwójna klasa: ten plik jest dołączany przed `.sklep-stan` z custom.scss (obramowanie skrótem),
+// więc pojedyncza klasa przegrałaby kolejnością.
+.sklep-stan {
+  &.sklep-stan--opinia-czeka {
+    background: var(--sklep-stan-czeka-tlo);
+    color: var(--sklep-stan-czeka-tekst);
+  }
+
+  &.sklep-stan--opinia-widoczna {
+    background: var(--theme-elevation-900);
+    color: var(--theme-elevation-0);
+  }
+
+  &.sklep-stan--opinia-ukryta {
+    border-style: dashed;
+    border-color: var(--theme-elevation-300);
+    color: var(--theme-elevation-600);
+  }
+
+  // Sprawy „płatność do sprawdzenia” (`KomorkaSprawy`): otwarta jak „czeka”, rozstrzygnięta przygaszona.
+  &.sklep-stan--sprawa-otwarta {
+    background: var(--sklep-stan-czeka-tlo);
+    color: var(--sklep-stan-czeka-tekst);
+  }
+
+  &.sklep-stan--sprawa-rozstrzygnieta {
+    border-style: dashed;
+    border-color: var(--theme-elevation-300);
+    color: var(--theme-elevation-600);
+  }
+}
+
+.sklep-opinia-akcje {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  // Przycisk w wierszu listy: drugorzędny (obrys tuszem) jak reszta przycisków panelu
+  // (`_przyciski-pola.scss`); akcent ma tylko główny przycisk ekranu.
+  &__zatwierdz {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--theme-elevation-800);
+    border-radius: var(--style-radius-m);
+    background: transparent;
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--theme-elevation-900);
+      background: var(--theme-elevation-100);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-elevation-900);
+      outline-offset: 2px;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: progress;
+      opacity: 0.7;
+    }
+  }
+}
+
+.sklep-ocena {
+  color: var(--theme-elevation-900);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.sklep-opinie-pulpit__odnosnik {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .sklep-opinia-akcje__zatwierdz {
+    min-height: 44px;
+  }
+}

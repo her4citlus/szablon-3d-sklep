@@ -1,0 +1,287 @@
+/* Strona główna: góra z plamą akcentu, kroki, pas druku z własnego pliku. */
+
+.gora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: var(--rynna);
+  padding-top: 32px;
+}
+
+/* Plama i podpis pod nią zajmują dwa wiersze; tekst tylko pierwszy,
+   więc dolna krawędź przycisku stoi na dolnej krawędzi plamy. */
+.gora__produkt {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.gora__tekst {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  /* Tytuł, akapit i przycisk stoją razem u góry kolumny, bez dziury w środku. */
+  justify-content: flex-start;
+  gap: 36px;
+  padding-top: 4px;
+}
+
+.gora__tytul {
+  max-width: 10.5em;
+  font: 700 var(--t-64) / 1 var(--f-naglowki);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.gora__opis {
+  max-width: 23em;
+  margin-top: 28px;
+  color: var(--cichy);
+  font-size: var(--t-20);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Proporcja wyznacza tylko najmniejszą wysokość (rozpórka w ::before, bo aspect-ratio
+   blokuje rozciąganie w siatce). Gdy tytuł obok łamie się na więcej wierszy, plama rośnie
+   do dołu przycisku i nie zostawia pustki nad podpisem. */
+.plama-akcentu {
+  --proporcja-plamy: 86%;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-kafel);
+  background: var(--akcent);
+}
+
+.plama-akcentu::before {
+  content: "";
+  display: block;
+  padding-top: var(--proporcja-plamy);
+}
+
+.plama-akcentu > model-viewer,
+.plama__zdjecie {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.plama__zdjecie {
+  object-fit: contain;
+}
+
+.gora__podpis {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.gora__link {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 44px;
+  text-align: right;
+}
+
+.gora__link-nazwa {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.gora__link-dane {
+  grid-column: 1;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.gora__link .ikona {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  transition: transform var(--ruch);
+}
+
+.gora__link:hover .gora__link-nazwa {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.gora__link:hover .ikona {
+  transform: translateX(4px);
+}
+
+/* Model 3D */
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  --progress-bar-height: 0px;
+}
+
+/* Kafle kategorii: duży napis na kaflu, zdjęcie pierwszego produktu w prawym dolnym rogu.
+   Bez akcentu (plama akcentu jest już w górze strony). */
+
+.sekcja--blisko {
+  padding-top: calc(var(--sekcja) / 2);
+}
+
+.kategorie {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--rynna);
+}
+
+.kategoria {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  aspect-ratio: 4 / 3;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.kategoria__nazwa {
+  position: relative;
+  z-index: 1;
+  max-width: 8em;
+  font: 700 var(--t-44) / 1 var(--f-naglowki);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.kategoria__ile {
+  position: relative;
+  z-index: 1;
+  color: var(--cichy);
+  font-size: var(--t-13);
+}
+
+.kategoria__zdjecie {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: 58%;
+  height: 78%;
+  object-fit: contain;
+  object-position: bottom right;
+  transition: transform var(--ruch);
+}
+
+.kategoria:hover .kategoria__nazwa,
+.kategoria:focus-visible .kategoria__nazwa {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.kategoria:hover .kategoria__zdjecie {
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kategoria__zdjecie {
+    transition: none;
+  }
+
+  .kategoria:hover .kategoria__zdjecie {
+    transform: none;
+  }
+}
+
+/* Jak to działa: tytuł nad trzema krokami w rzędzie (pytania mają układ „tytuł po lewej,
+   lista po prawej” — dwie sekcje obok siebie nie powtarzają już tego samego układu). */
+
+.kroki-uklad {
+  display: grid;
+  row-gap: 40px;
+}
+
+.kroki {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--rynna);
+  counter-reset: krok;
+}
+
+.krok {
+  padding-top: 20px;
+  border-top: 2px solid var(--tusz);
+  counter-increment: krok;
+}
+
+.krok::before {
+  content: counter(krok);
+  display: block;
+  margin-bottom: 24px;
+  font: 700 var(--t-44) / 1 var(--f-naglowki);
+  letter-spacing: -0.03em;
+}
+
+.krok__tytul {
+  font: 600 var(--t-20) / 1.3 var(--f-naglowki);
+  letter-spacing: -0.01em;
+}
+
+.krok__tekst {
+  max-width: 32em;
+  margin-top: 6px;
+  color: var(--cichy);
+  text-wrap: pretty;
+}
+
+/* Pas druku z własnego pliku — odwrócone kolory, bez akcentu (akcent ma już plama u góry). */
+
+.pas {
+  --fokus: var(--tlo);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--rynna);
+  row-gap: 24px;
+  padding: 56px;
+  border-radius: var(--r-kafel);
+  background: var(--tusz);
+  color: var(--tlo);
+}
+
+.pas__tytul {
+  max-width: 9em;
+}
+
+.pas__tekst {
+  max-width: 30em;
+  font-size: var(--t-20);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.pas__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+.pas__poczta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,21 @@
+Dekodery modeli 3D dla <model-viewer> — pochodzenie i licencje
+==============================================================
+
+Pliki skopiowane bez zmian z pakietu npm three@0.172.0 (zależność @google/model-viewer@4.1.0),
+żeby przeglądarka klienta nie pobierała ich z www.gstatic.com (obcy kod, adres IP klienta u Google).
+Przy aktualizacji @google/model-viewer lub three skopiuj je ponownie z tej samej wersji three,
+z którą zainstalowano model-viewer (test: tests/int/bezpieczenstwo/dekodery.int.spec.ts).
+
+draco/draco_decoder.js, draco/draco_decoder.wasm, draco/draco_wasm_wrapper.js
+  Źródło: three/examples/jsm/libs/draco/gltf/
+  Draco 3D Data Compression, (c) Google LLC — licencja Apache License 2.0
+  https://github.com/google/draco
+
+basis/basis_transcoder.js, basis/basis_transcoder.wasm
+  Źródło: three/examples/jsm/libs/basis/
+  Basis Universal, (c) Binomial LLC — licencja Apache License 2.0
+  https://github.com/BinomialLLC/basis_universal
+
+Pakiet three (three.js) — licencja MIT, pełny tekst w LICENSE-three.txt.
+Draco i Basis Universal — licencja Apache 2.0, pełny tekst w LICENSE-apache-2.0.txt
+(także na https://www.apache.org/licenses/LICENSE-2.0).

@@ -1,0 +1,39 @@
+// Przycisk wiadomości próbnej na Discord (Ustawienia sklepu → Powiadomienia) i punkt pulpitu
+// o włączonej przerwie. Dołączone do `custom.scss` przez `@use`; barwy z tych samych zmiennych.
+
+.sklep-proba-discord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+
+  .btn {
+    margin: 0;
+  }
+
+  &__opis {
+    margin: 0;
+    color: var(--theme-elevation-650);
+    font-size: 14px;
+  }
+
+  &__opis--blad {
+    color: var(--theme-error-500);
+    font-weight: 600;
+  }
+}
+
+.sklep-przerwa {
+  // Karta jak licznik limitu (`.sklep-limit`): obrys tuszem zamiast paska w akcencie — akcent
+  // zostaje dla głównego przycisku i aktywnego filtra.
+  padding: 20px;
+  border: 1px solid var(--theme-elevation-900);
+  border-radius: var(--style-radius-l);
+  background: var(--theme-input-bg);
+
+  a {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}

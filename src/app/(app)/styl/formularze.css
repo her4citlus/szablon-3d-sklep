@@ -1,0 +1,165 @@
+/* Pola formularzy: tekst, lista wyboru, komunikaty. Używane w katalogu, na koncie i w zamówieniu. */
+
+.pole-tekst {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pole);
+  background: var(--powierzchnia);
+  box-shadow: inset 0 0 0 1px var(--obrys-pola);
+  color: var(--tusz);
+  font: 400 var(--t-16) / 1.5 var(--f-tekst);
+}
+
+textarea.pole-tekst {
+  min-height: 120px;
+  padding-block: 12px;
+  resize: vertical;
+}
+
+/* Wybór pliku (druk z pliku klienta): przycisk przeglądarki wyśrodkowany w polu. */
+input[type="file"].pole-tekst {
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+.pole-tekst::placeholder {
+  color: var(--cichy);
+  opacity: 1;
+}
+
+.pole-tekst:hover {
+  box-shadow: inset 0 0 0 1px var(--tusz);
+}
+
+.pole-tekst:focus-visible {
+  outline-offset: 2px;
+}
+
+.pole-tekst[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--blad);
+}
+
+/* Lista wyboru z własną strzałką */
+
+.pole-wybor {
+  position: relative;
+}
+
+.pole-wybor .pole-tekst {
+  padding-right: 40px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.pole-wybor .ikona {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Pole szukania z przyciskiem w środku */
+
+.pole-szukania {
+  position: relative;
+}
+
+.pole-szukania .pole-tekst {
+  padding-right: 52px;
+}
+
+.pole-szukania .pole-tekst::-webkit-search-cancel-button {
+  display: none;
+}
+
+.pole-szukania__przycisk {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.pole-szukania__przycisk:hover {
+  background: var(--kafel);
+}
+
+/* Formularz w kolumnie: etykieta, pole, podpowiedź albo błąd */
+
+.formularz {
+  display: grid;
+  gap: 20px;
+}
+
+.formularz__rzad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--rynna);
+}
+
+.formularz__pole {
+  display: grid;
+  gap: 6px;
+}
+
+.formularz__etykieta {
+  font-size: var(--t-13);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.formularz__podpowiedz {
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.formularz__blad {
+  color: var(--blad);
+  font-size: var(--t-13);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.formularz__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 4px;
+}
+
+/* Komunikat nad formularzem albo po akcji */
+
+.komunikat {
+  padding: 14px 18px;
+  border-radius: var(--r-pole);
+  background: var(--kafel);
+  text-wrap: pretty;
+}
+
+.komunikat--blad {
+  box-shadow: inset 0 0 0 2px var(--blad);
+}
+
+.odnosnik {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.odnosnik:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 759px) {
+  .formularz__rzad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

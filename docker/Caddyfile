@@ -1,0 +1,36 @@
+# Caddy przed sklepem w Dockerze (docker-compose.yml). Te same limity i filtr logów co
+# w docs/WDROZENIE.md (krok 14 i część „Bezpieczeństwo”). DOMENA pochodzi z pliku .env.
+{$DOMENA} {
+	handle /api/platnosci/* {
+		# Webhooki płatności: małe zdarzenia od operatorów.
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy sklep:3210
+	}
+	handle /api/druk-z-pliku {
+		# Formularz „Druk z Twojego pliku” od gości: plik do 20 MiB i pola (sklep przyjmuje
+		# 20 MiB + 64 KiB). MiB, nie MB: w Caddy 21MB to 21 000 000 bajtów, za mało.
+		request_body {
+			max_size 21MiB
+		}
+		reverse_proxy sklep:3210
+	}
+	handle {
+		# Co najmniej 31 MiB: model 3D do 30 MiB i dane formularza (wgrywa tylko administrator).
+		request_body {
+			max_size 40MB
+		}
+		reverse_proxy sklep:3210
+	}
+	log {
+		output stderr
+		format filter {
+			request>uri regexp "^(/(?:reset-hasla|admin/reset)/)[^?]*|[?].*$" "${1}[ukryte]"
+		}
+	}
+}
+
+www.{$DOMENA} {
+	redir https://{$DOMENA}{uri} permanent
+}

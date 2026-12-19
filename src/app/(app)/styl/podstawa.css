@@ -1,0 +1,183 @@
+/* Podstawa: zerowanie, ramka, ikony, sekcje i układ dwudzielny. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  /* Element z fokusem nie chowa się pod przyklejonym nagłówkiem (WCAG 2.4.11). Dolny odstęp
+     pod paskiem zakupu na telefonie: szerokosci.css. */
+  scroll-padding-top: calc(var(--naglowek) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tusz);
+  font: 400 var(--t-16) / 1.5 var(--f-tekst);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Stopka zostaje na dole okna także na krótkich stronach (404, pusty katalog). */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, table {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+img, svg, model-viewer {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fokus, var(--tusz));
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pomin {
+  position: absolute;
+  left: var(--margines);
+  top: -100px;
+  z-index: 40;
+  padding: 12px 16px;
+  border-radius: var(--r-pole);
+  background: var(--tusz);
+  color: var(--tlo);
+  font-weight: 600;
+}
+
+.pomin:focus {
+  top: 12px;
+}
+
+.ramka {
+  width: 100%;
+  max-width: calc(1320px + 2 * var(--margines));
+  margin-inline: auto;
+  padding-inline: var(--margines);
+}
+
+.ikona {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ikona--mala {
+  width: 16px;
+  height: 16px;
+}
+
+.cena {
+  white-space: nowrap;
+}
+
+/* Sekcje */
+
+.sekcja {
+  padding-top: var(--sekcja);
+  scroll-margin-top: calc(var(--naglowek) - 24px);
+}
+
+.tytul-sekcji {
+  font: 700 var(--t-44) / 1.05 var(--f-naglowki);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.sekcja__glowka {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.sekcja__ile {
+  margin-left: 12px;
+  color: var(--cichy);
+  font: 400 var(--t-16) / 1 var(--f-tekst);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Układ „tytuł po lewej, lista po prawej” — prawa kolumna zaczyna się na tej samej
+   linii co plama w górze strony i trzeci kafel siatki. */
+
+.dwudzial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--rynna);
+  align-items: start;
+}
+
+.dwudzial__opis {
+  margin-top: 20px;
+  max-width: 26em;
+  color: var(--cichy);
+  text-wrap: pretty;
+}
+
+.dwudzial__opis a {
+  color: var(--tusz);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}

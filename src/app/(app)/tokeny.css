@@ -1,0 +1,157 @@
+/* Tokeny wyglądu z docs/KIERUNEK.md. Jedyny plik, w którym wolno zapisać kolor akcentu.
+   Motyw: atrybut data-motyw na <html> (jasny albo nocny). Akcent: data-akcent na <html>,
+   ustawiany z ustawień sklepu w panelu (src/lib/sklep/akcent.ts zamienia kolor na klucz). */
+
+:root {
+  --tlo: #F3F1EA;
+  --kafel: #E8E5DA;
+  --powierzchnia: #FFFFFF;
+  --tusz: #17181C;
+  --cichy: #5F626A;
+  --linia: #D9D5C8;
+  --akcent: #FF5B24;
+  --na-akcencie: #17181C;
+  /* Obwódka wybranej próbki: akcent przyciemniony tak, żeby miał co najmniej 3:1 do tła. */
+  --pierscien: #EA5523;
+  /* Akcent pod kursorem: rozjaśniony, bo tekst na nim jest ciemny (kontrast rośnie). Akcenty
+     z białym tekstem przyciemniają się niżej. */
+  --akcent-najazd: color-mix(in srgb, var(--akcent) 86%, #FFFFFF);
+
+  --zaslona: rgba(23, 24, 28, 0.42);
+  /* Cienki obrys próbki: na najjaśniejszym filamencie (Kreda #ECE8DF) daje 3:1 do tła i kafla. */
+  --obrys-probki: rgba(23, 24, 28, 0.5);
+  --obrys-pola: #85837A;
+  --blad: #B3261E;
+  --cien: 0 24px 64px rgba(23, 24, 28, 0.18);
+
+  --f-naglowki: var(--kroj-naglowki), system-ui, sans-serif;
+  --f-tekst: var(--kroj-tekst), system-ui, sans-serif;
+
+  --t-64: 4rem;
+  --t-44: 2.75rem;
+  --t-28: 1.75rem;
+  --t-20: 1.25rem;
+  --t-16: 1rem;
+  --t-13: 0.8125rem;
+
+  --r-kafel: 20px;
+  --r-pole: 12px;
+  --r-kolo: 999px;
+
+  --margines: 60px;
+  --rynna: 24px;
+  --sekcja: 96px;
+  --naglowek: 72px;
+
+  --ruch: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Zdjęcia produktów mają już margines wokół rzeczy i cień sięgający krawędzi kadru,
+     więc wypełniają cały kafel. Przy ciasno kadrowanych zdjęciach ustaw tu 11%. */
+  --wciecie-zdjecia: 0%;
+}
+
+/* Akcenty do wyboru w panelu. Pomarańcz jest domyślny (wyżej). */
+
+[data-akcent="zolty"] {
+  --akcent: #FFC421;
+  --pierscien: #A5811F;
+}
+
+[data-akcent="kobalt"] {
+  --akcent: #2F5BFF;
+  --na-akcencie: #FFFFFF;
+  --pierscien: #2F5BFF;
+  --akcent-najazd: color-mix(in srgb, var(--akcent) 86%, #000000);
+}
+
+[data-akcent="zielen"] {
+  --akcent: #1FA971;
+  --pierscien: #1E9968;
+}
+
+[data-akcent="roz"] {
+  --akcent: #FF6FAE;
+  --pierscien: #D55F94;
+}
+
+/* Motyw nocny. Domyślny pomarańcz zmienia się w nim w żółty (tak jak w zatwierdzonej próbce);
+   pozostałe akcenty zostają te same, bo na ciemnym tle mają już ponad 3:1. */
+
+[data-motyw="nocny"] {
+  --tlo: #0B0E14;
+  --kafel: #161B25;
+  --powierzchnia: #11151D;
+  --tusz: #F1F2F4;
+  --cichy: #9BA3B1;
+  --linia: #252C39;
+  --akcent: #FFC421;
+  --na-akcencie: #17181C;
+  --pierscien: #FFC421;
+
+  --zaslona: rgba(0, 0, 0, 0.6);
+  /* Pełny szary zamiast przezroczystej bieli: Grafit i Czerń są widoczne na nocnym tle (4,3:1). */
+  --obrys-probki: #717886;
+  --obrys-pola: #7A8190;
+  --blad: #FF8A80;
+  --cien: 0 24px 64px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+[data-motyw="nocny"][data-akcent="kobalt"] {
+  --akcent: #2F5BFF;
+  --na-akcencie: #FFFFFF;
+  --pierscien: #5C7FFF;
+  --akcent-najazd: color-mix(in srgb, var(--akcent) 86%, #000000);
+}
+
+[data-motyw="nocny"][data-akcent="zielen"] {
+  --akcent: #1FA971;
+  --pierscien: #1FA971;
+}
+
+[data-motyw="nocny"][data-akcent="roz"] {
+  --akcent: #FF6FAE;
+  --pierscien: #FF6FAE;
+}
+
+/* Akcent własny sprzedawcy (dowolny #RRGGBB z panelu): kolor i tekst na nim podaje układ strony
+   w zmiennych --akcent-wlasny i --na-akcencie-wlasny. Pierścień fokusu w kolorze tekstu,
+   bo kontrast własnego koloru z tłem nie jest znany. */
+
+[data-akcent="wlasny"],
+[data-motyw="nocny"][data-akcent="wlasny"] {
+  --akcent: var(--akcent-wlasny);
+  --na-akcencie: var(--na-akcencie-wlasny);
+  --pierscien: var(--tusz);
+  /* Kierunek rozjaśnienia nieznany (tekst bywa biały albo ciemny): najazd bez zmiany koloru,
+     reaguje tylko wciśnięcie. */
+  --akcent-najazd: var(--akcent);
+}
+
+/* Tokeny zależne od szerokości okna. */
+
+@media (max-width: 1199px) {
+  :root {
+    --margines: 32px;
+    --t-64: 3.25rem;
+  }
+}
+
+@media (max-width: 999px) {
+  :root {
+    --t-64: 2.75rem;
+    --t-44: 2.25rem;
+    --rynna: 20px;
+  }
+}
+
+@media (max-width: 759px) {
+  :root {
+    --margines: 20px;
+    --rynna: 16px;
+    --sekcja: 56px;
+    --naglowek: 60px;
+    --t-64: 2.25rem;
+    --t-44: 1.75rem;
+  }
+}

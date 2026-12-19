@@ -1,0 +1,74 @@
+// Sekcja „Filament” pulpitu (stan szpul, `src/panel/pulpit/Szpule.tsx`). Dołączona jednym
+// wierszem w `custom.scss`; tylko istniejące zmienne panelu. Stan koloru niesie słowo
+// („Brak”, „Nie wystarczy”, „Kończy się”), kolor tylko je wzmacnia.
+
+.sklep-szpule__lista {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+  list-style: none;
+}
+
+.sklep-szpule__kolor {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--theme-border-color);
+  font-size: 15px;
+  // Bez cyfr tabelarycznych: w Onest szeroka „1” rozsuwała „190 g” na „1 90 g”.
+
+  a {
+    justify-self: end;
+    font-size: 13px;
+  }
+}
+
+.sklep-szpule__stan {
+  justify-self: start;
+  padding: 2px 8px;
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--style-radius-s);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sklep-szpule__kolor--brak,
+.sklep-szpule__kolor--nie-wystarczy {
+  .sklep-szpule__stan {
+    border-color: currentColor;
+    color: var(--sklep-blad-tekst);
+  }
+}
+
+.sklep-szpule__kolor--konczy-sie .sklep-szpule__stan {
+  border-color: transparent;
+  background: var(--sklep-ostrzezenie-tlo);
+  color: var(--sklep-ostrzezenie-tekst);
+}
+
+.sklep-szpule__kolor--ok .sklep-szpule__stan {
+  color: var(--theme-elevation-600);
+}
+
+@media (max-width: 768px) {
+  .sklep-szpule__kolor {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+
+    > span:not(.sklep-szpule__stan) {
+      grid-column: 1 / -1;
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+
+    a {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}

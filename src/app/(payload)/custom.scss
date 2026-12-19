@@ -1,0 +1,1243 @@
+// Wygląd panelu sprzedawcy. Barwy z docs/KIERUNEK.md przełożone na zmienne Payload
+// (`--theme-elevation-*`), więc cały panel — także ekrany Payload — ma papierowe tło i tusz
+// zamiast szarości. Akcent sklepu (`--sklep-akcent`, `--sklep-na-akcencie`) wstawia komponent
+// `src/panel/wyglad/BarwySklepu.tsx` z ustawień sklepu; używamy go tylko w głównym przycisku,
+// aktywnym filtrze i obwódce wybranej próbki.
+// Style Payload są w warstwie `payload-default`; reguły poniżej są poza warstwami, więc wygrywają.
+@use 'napis';
+
+@use 'szpule';
+
+@use 'powiadomienia-przerwa';
+
+@use 'opinie';
+@use 'panel-funkcje';
+@use 'przyciski-pola';
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+// ── Barwy: motyw jasny ──────────────────────────────────────────────────────
+
+:root {
+  --sklep-akcent: #ff5b24;
+  --sklep-na-akcencie: #17181c;
+  --sklep-akcent-najazd: color-mix(in srgb, #ff5b24 86%, #ffffff);
+
+  --theme-elevation-0: #ffffff; // powierzchnia
+  --theme-elevation-50: #f3f1ea; // tło
+  --theme-elevation-100: #e8e5da; // kafel
+  --theme-elevation-150: #d9d5c8; // linia
+  --theme-elevation-200: #cbc7b9;
+  --theme-elevation-250: #bbb7a9;
+  --theme-elevation-300: #a9a598;
+  --theme-elevation-350: #99968b;
+  --theme-elevation-400: #8a887f;
+  --theme-elevation-450: #7b7a74;
+  --theme-elevation-500: #6d6d6a;
+  --theme-elevation-550: #646569;
+  --theme-elevation-600: #5f626a; // cichy
+  --theme-elevation-650: #4f5159;
+  --theme-elevation-700: #404248;
+  --theme-elevation-750: #33343a;
+  --theme-elevation-800: #27282d;
+  --theme-elevation-850: #1e1f24;
+  --theme-elevation-900: #17181c; // tusz
+  --theme-elevation-950: #101114;
+  --theme-elevation-1000: #08090b;
+
+  --theme-bg: var(--theme-elevation-50);
+  --theme-input-bg: var(--theme-elevation-0);
+  --theme-text: var(--theme-elevation-900);
+  --theme-border-color: var(--theme-elevation-150);
+
+  --style-radius-s: 8px;
+  --style-radius-m: 12px;
+  --style-radius-l: 20px;
+
+  --sklep-stan-czeka-tlo: #f6e3c4;
+  --sklep-stan-czeka-tekst: #5a3713;
+  --sklep-ostrzezenie-tlo: #f6e3c4;
+  --sklep-ostrzezenie-tekst: #4a2d0e;
+  --sklep-blad-tekst: #a12f2f;
+}
+
+// ── Barwy: motyw ciemny ─────────────────────────────────────────────────────
+
+html[data-theme='dark'] {
+  --theme-elevation-0: #0b0e14; // tło
+  --theme-elevation-50: #11151d; // powierzchnia
+  --theme-elevation-100: #161b25; // kafel
+  --theme-elevation-150: #252c39; // linia
+  --theme-elevation-200: #2e3644;
+  --theme-elevation-250: #384150;
+  --theme-elevation-300: #444d5d;
+  --theme-elevation-350: #515a6a;
+  --theme-elevation-400: #5f6878;
+  --theme-elevation-450: #6e7787;
+  --theme-elevation-500: #7d8696;
+  --theme-elevation-550: #8c95a4;
+  --theme-elevation-600: #9ba3b1; // cichy
+  --theme-elevation-650: #adb4c0;
+  --theme-elevation-700: #bfc5ce;
+  --theme-elevation-750: #cfd3da;
+  --theme-elevation-800: #dfe2e7;
+  --theme-elevation-850: #e9ebee;
+  --theme-elevation-900: #f1f2f4; // tusz
+  --theme-elevation-950: #f8f9fa;
+  --theme-elevation-1000: #ffffff;
+
+  --theme-bg: var(--theme-elevation-0);
+  --theme-input-bg: var(--theme-elevation-50);
+  --theme-text: var(--theme-elevation-900);
+  --theme-border-color: var(--theme-elevation-150);
+
+  --sklep-stan-czeka-tlo: #3a2a12;
+  --sklep-stan-czeka-tekst: #f3d4ba;
+  --sklep-ostrzezenie-tlo: #3a2a12;
+  --sklep-ostrzezenie-tekst: #f8e8db;
+  --sklep-blad-tekst: #fd9a92;
+}
+
+// Główny przycisk ekranu w kolorze akcentu sklepu.
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: var(--sklep-akcent);
+  --color: var(--sklep-na-akcencie);
+  // Ten sam najazd co w witrynie (BarwySklepu): bez brązowego „drugiego akcentu”.
+  --hover-bg: var(--sklep-akcent-najazd, var(--sklep-akcent));
+  --hover-color: var(--sklep-na-akcencie);
+}
+
+// Edytor opisu produktu (Lexical) i porównanie wersji: czcionka panelu zamiast szeryfowej Payload.
+.rich-text-lexical .editor-container,
+.lexical-diff .field-diff-content .html-diff {
+  font-family: var(--font-body);
+}
+
+// ── Znak sklepu, logowanie, ostrzeżenie o haśle ─────────────────────────────
+
+.sklep-logo {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+
+  &__grafika {
+    max-width: 220px;
+    max-height: 72px;
+    object-fit: contain;
+  }
+
+  &__nazwa {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--theme-text);
+  }
+
+  &__podpis {
+    font-size: 13px;
+    color: var(--theme-elevation-600);
+  }
+}
+
+.sklep-ikona {
+  display: grid;
+  place-items: center;
+  // Payload daje na znak w okruszkach pole 18×18 px; większy zostałby przycięty.
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+
+  &--grafika {
+    background: none;
+    object-fit: contain;
+  }
+}
+
+.sklep-przed-logowaniem {
+  margin: 0 0 20px;
+  color: var(--theme-elevation-600);
+  line-height: 1.5;
+
+  a {
+    color: var(--theme-text);
+  }
+}
+
+.sklep-ostrzezenie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px var(--gutter-h);
+  background: var(--sklep-ostrzezenie-tlo);
+  color: var(--sklep-ostrzezenie-tekst);
+  font-size: 14px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    font-weight: 600;
+  }
+}
+
+// ── Wspólne klocki widoków panelu ───────────────────────────────────────────
+
+.sklep-stan {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  &--oczekuje-na-platnosc {
+    background: var(--sklep-stan-czeka-tlo);
+    color: var(--sklep-stan-czeka-tekst);
+  }
+
+  &--oplacone {
+    background: var(--theme-elevation-900);
+    color: var(--theme-elevation-0);
+  }
+
+  &--w-druku {
+    border-color: var(--theme-elevation-900);
+    color: var(--theme-text);
+  }
+
+  &--wyslane {
+    background: var(--theme-elevation-100);
+    color: var(--theme-elevation-650);
+  }
+
+  &--anulowane {
+    border-style: dashed;
+    border-color: var(--theme-elevation-300);
+    color: var(--theme-elevation-600);
+  }
+}
+
+// Lista zamówień (tabela Payload): bez minimum 150 px na kolumnę, żeby siedem kolumn zmieściło się
+// przy 1440 px; długi e-mail w jednej linii z wielokropkiem zamiast łamania na 2–3 wiersze.
+.collection-list--orders .table {
+  th,
+  td {
+    min-width: 0;
+  }
+
+  .cell-customerEmail > * {
+    display: block;
+    max-width: 28ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.sklep-tabela-przewijana {
+  overflow-x: auto;
+  // Obszar ma tabIndex=0 (przewijanie klawiaturą), więc pokazuje fokus jak inne elementy panelu.
+  &:focus-visible {
+    outline: var(--accessibility-outline);
+    outline-offset: 2px;
+  }
+}
+
+.sklep-tabela {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 10px 16px 10px 0;
+    border-bottom: 1px solid var(--theme-border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--theme-elevation-600);
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  &__liczba {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+}
+
+.sklep-akcje {
+  display: grid;
+  gap: 12px;
+
+  .btn {
+    margin: 0;
+  }
+
+  &__przyciski {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+  }
+
+  &__formularz {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+  }
+
+  &__opis {
+    margin: 0;
+    color: var(--theme-elevation-650);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__pytanie {
+    margin: 0;
+    color: var(--theme-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__pola {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__blad {
+    margin: 0;
+    color: var(--sklep-blad-tekst);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &--skrot {
+    justify-items: end;
+
+    .sklep-akcje__formularz {
+      justify-self: stretch;
+    }
+  }
+}
+
+.sklep-akcje__pola label,
+.sklep-eksport__pola label,
+.sklep-akcent__wlasny label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+
+  input,
+  select {
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    // Stopień 400: obrys pola ok. 3,2:1 do tła w obu motywach (WCAG 1.4.11).
+    border: 1px solid var(--theme-elevation-400);
+    border-radius: var(--style-radius-m);
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 15px;
+
+    &:focus-visible {
+      outline: var(--accessibility-outline);
+      outline-offset: var(--accessibility-outline-offset);
+    }
+  }
+}
+
+.sklep-eksport {
+  display: grid;
+  gap: 10px;
+
+  .btn {
+    margin: 0;
+  }
+
+  &__pola {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+  }
+
+  &__opis {
+    margin: 0;
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+// ── Pulpit „Dziś” ───────────────────────────────────────────────────────────
+
+.sklep-pulpit {
+  display: grid;
+  gap: 40px;
+  max-width: 1320px;
+  padding-top: 8px;
+  padding-bottom: 64px;
+  color: var(--theme-text);
+  font-size: 16px;
+  line-height: 1.5;
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  &__naglowek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+
+    p {
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+  }
+
+  &__sekcja {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__opis {
+    max-width: 68ch;
+    color: var(--theme-elevation-600);
+    font-size: 14px;
+  }
+
+  &__pusto {
+    color: var(--theme-elevation-650);
+
+    &--caly {
+      padding: 32px 0;
+      border-top: 1px solid var(--theme-border-color);
+      font-size: 20px;
+    }
+  }
+}
+
+.sklep-liczniki {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sklep-licznik {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--style-radius-l);
+  background: var(--theme-input-bg);
+  text-decoration: none;
+  transition: transform 150ms ease;
+
+  &:hover {
+    border-color: var(--theme-elevation-900);
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &:focus-visible {
+    outline: var(--accessibility-outline);
+    outline-offset: var(--accessibility-outline-offset);
+  }
+
+  &__liczba {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  &__etykieta {
+    font-weight: 600;
+  }
+
+  &__opis {
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+
+  // Najważniejszy licznik dnia: to, co można już drukować.
+  &--do-druku {
+    border-color: var(--theme-elevation-900);
+  }
+}
+
+.sklep-do-ruchu {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--theme-border-color);
+  list-style: none;
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--theme-border-color);
+  }
+
+  &__opis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    font-size: 15px;
+
+    > a {
+      font-weight: 700;
+    }
+  }
+
+  &__data {
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+}
+
+.sklep-filament {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+
+  ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    max-width: 640px;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--theme-border-color);
+    font-size: 15px;
+
+    span:last-child {
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+      text-align: right;
+    }
+  }
+}
+
+.sklep-przychod {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin: 0;
+
+  dt {
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+
+  dd {
+    display: grid;
+    margin: 0;
+
+    strong {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    span {
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+  }
+}
+
+.sklep-lista-kontrolna {
+  display: grid;
+  // Na szerokim ekranie punkty w dwóch kolumnach: lista zajmuje połowę wysokości.
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--theme-border-color);
+  list-style: none;
+
+  &__punkt {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--theme-border-color);
+
+    p {
+      max-width: 72ch;
+      color: var(--theme-elevation-650);
+      font-size: 14px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  // Nazwy zmiennych z pliku .env na końcu punktu: dla osoby, która stawia sklep, mniejsze i ciszej.
+  &__punkt &__wskazowka {
+    margin-top: 4px;
+    color: var(--theme-elevation-500);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  &__stan {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--theme-elevation-600);
+  }
+
+  &__punkt--do-zrobienia &__stan {
+    color: var(--theme-text);
+  }
+
+  &__punkt--gotowe h3 {
+    font-weight: 500;
+    color: var(--theme-elevation-650);
+  }
+
+  // Rzeczy gotowe i informacje są zwinięte, żeby lista nie zasłaniała zamówień.
+  &__reszta {
+    margin-top: 12px;
+
+    summary {
+      width: fit-content;
+      padding: 6px 0;
+      color: var(--theme-elevation-650);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sklep-lista-kontrolna {
+      margin-top: 8px;
+    }
+  }
+}
+
+// ── Widok zamówienia ────────────────────────────────────────────────────────
+
+.sklep-zamowienie {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--theme-border-color);
+  color: var(--theme-text);
+  font-size: 16px;
+  line-height: 1.5;
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  &__naglowek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__numer {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  &__data {
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+
+  &__podpowiedz {
+    max-width: 68ch;
+  }
+
+  &__dane {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px 32px;
+    margin: 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--theme-border-color);
+
+    dt {
+      margin-bottom: 4px;
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+
+    dd {
+      display: grid;
+      gap: 2px;
+      margin: 0;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  // Pojedyncze kwoty bez cyfr tabelarycznych: w Onest „1” tabelaryczna rozsuwa „138,99 zł”.
+  // Cyfry tabelaryczne zostają w kolumnach tabel, gdzie liczby stoją jedna pod drugą.
+  &__kwota {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__uwagi {
+    grid-column: 1 / -1;
+  }
+
+  &__historia {
+    display: grid;
+    gap: 8px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--theme-elevation-600);
+      font-size: 14px;
+    }
+
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 4px 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--theme-border-color);
+      font-size: 14px;
+    }
+
+    time,
+    .sklep-zamowienie__kto {
+      color: var(--theme-elevation-600);
+    }
+
+    .sklep-zamowienie__kto {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+// ── Lista zamówień: szybkie filtry i eksport ────────────────────────────────
+
+.sklep-filtry {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  &__opis {
+    margin: 0;
+    color: var(--theme-elevation-650);
+    font-size: 14px;
+  }
+
+  &__stany {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__skrot {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--theme-elevation-250);
+    border-radius: 999px;
+    color: var(--theme-text);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--theme-elevation-900);
+    }
+
+    &:focus-visible {
+      outline: var(--accessibility-outline);
+      outline-offset: var(--accessibility-outline-offset);
+    }
+
+    // Aktywny filtr: jedno z miejsc, w których wolno użyć akcentu.
+    &[aria-current='page'] {
+      border-color: var(--sklep-akcent);
+      background: var(--sklep-akcent);
+      color: var(--sklep-na-akcencie);
+      font-weight: 600;
+    }
+  }
+
+  &__eksport {
+    font-size: 14px;
+
+    summary {
+      width: fit-content;
+      color: var(--theme-elevation-650);
+      cursor: pointer;
+    }
+
+    .sklep-eksport {
+      padding-top: 12px;
+    }
+  }
+}
+
+.sklep-miniatura {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-100);
+  object-fit: contain;
+}
+
+.sklep-komorka-brak {
+  color: var(--theme-elevation-500);
+}
+
+// Kolumny tak/nie (np. „Klient podaje kod punktu odbioru”, „Kod działa”): Payload pisze je czcionką
+// o stałej szerokości na szarym tle, jak kod. Dla sprzedawcy to zwykłe słowo.
+.bool-cell {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// Opis kolekcji („Wszystkie produkty sklepu…”) mówi o całej liście; na ekranie jednego dokumentu
+// tylko przeszkadza. Ustawienia (global) mają opis o sobie, więc zostaje. Nagłówek dokumentu leży
+// obok formularza, nie w nim, dlatego `:has` na wspólnym rodzicu; global też ma klasę
+// `collection-edit`, odróżnia go `global-edit--<nazwa>`.
+.template-default__wrap:has(.collection-edit:not([class*='global-edit--']))
+  .doc-header__after-header
+  .custom-view-description {
+  display: none;
+}
+
+.sklep-komorka-koloru {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  &__probka {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--theme-border-color);
+    border-radius: 50%;
+  }
+}
+
+// ── Ustawienia: kolor akcentu ───────────────────────────────────────────────
+
+.sklep-akcent {
+  display: grid;
+  gap: 12px;
+
+  &__probki {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__probka {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 14px 6px 6px;
+    border: 2px solid var(--theme-elevation-150);
+    border-radius: 999px;
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: var(--theme-elevation-400);
+    }
+
+    &:focus-visible {
+      outline: var(--accessibility-outline);
+      outline-offset: var(--accessibility-outline-offset);
+    }
+
+    // Obwódka wybranej próbki.
+    &[aria-pressed='true'] {
+      border-color: var(--theme-elevation-900);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__kolor {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  &__wlasny {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+
+    input[type='color'] {
+      width: 56px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    input[type='text'] {
+      width: 132px;
+      font-family: var(--font-mono);
+    }
+  }
+
+  // Podgląd przycisku na tle sklepu w obu motywach (kolory tła z tokenów witryny).
+  &__tla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__tlo {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--theme-border-color);
+    border-radius: var(--style-radius-m);
+
+    figcaption {
+      font-size: 13px;
+    }
+  }
+
+  &__podglad {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: var(--style-radius-m);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__ocena {
+    margin: 0;
+    color: var(--theme-elevation-650);
+    font-size: 14px;
+    line-height: 1.5;
+
+    &--ostrzezenie {
+      padding: 10px 14px;
+      border-radius: var(--style-radius-m);
+      background: var(--sklep-ostrzezenie-tlo);
+      color: var(--sklep-ostrzezenie-tekst);
+    }
+  }
+}
+
+// ── Pole kwoty w złotych (src/panel/kwota) ─────────────────────────────────
+
+.sklep-kwota {
+  &__wiersz {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    max-width: 240px;
+
+    input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+
+  &__waluta {
+    color: var(--theme-elevation-650);
+    font-weight: 600;
+  }
+
+  &__blad {
+    margin: 6px 0 0;
+    color: var(--sklep-blad-tekst);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}
+
+.sklep-komorka-kwoty {
+  white-space: nowrap;
+}
+
+// ── Okruszki nad dokumentem ────────────────────────────────────────────────
+// Długa nazwa pliku w ostatnim okruszku („pudelko-zakrecane-2.webp”) wypychała awatar konta poza
+// ekran telefonu i strona przewijała się w bok. Okruszki mogą się zwęzić, a nazwa skraca się „…”.
+
+.app-header__step-nav-wrapper,
+.step-nav {
+  min-width: 0;
+}
+
+// ── Pasek dokumentu na węższym ekranie ─────────────────────────────────────
+// Payload trzyma „Stan … Ostatnio zmodyfikowany … Utworzono …” w jednej linii przewijanej w bok,
+// więc na telefonie daty były ucięte w pół słowa. Tu wiersz się łamie i widać całe daty.
+//
+// Payload przykleja cały pasek z przesunięciem równym JEDNEJ linii dat; po złamaniu na dwie-trzy
+// linie część dat zostawałaby przyklejona nad przyciskami. Dlatego pasek i jego opakowanie
+// „znikają” z układu (`display: contents`), daty przewijają się razem ze stroną, a przyklejony
+// zostaje sam wiersz z przyciskami — wewnątrz całego formularza, więc trzyma się do końca strony.
+
+@media (max-width: 1024px) {
+  .doc-controls.gutter,
+  .doc-controls__wrapper {
+    display: contents;
+  }
+
+  // Tło i rozmycie paska Payload rysuje pseudoelementami `.doc-controls`. Przy `display: contents`
+  // one zostają i rozciągają się na cały formularz, rozmywając nagłówek dokumentu. Tło dostaje
+  // więc sam przyklejony wiersz przycisków.
+  .doc-controls.gutter::before,
+  .doc-controls.gutter::after {
+    display: none;
+  }
+
+  .doc-controls__divider {
+    display: none;
+  }
+
+  .doc-controls__controls-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--theme-bg);
+    border-bottom: 1px solid var(--theme-elevation-100);
+  }
+
+  .doc-controls__content {
+    overflow: visible;
+  }
+
+  .doc-controls__meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+
+    // Cieniowanie „tekst ciągnie się dalej” nie ma sensu, skoro nic się nie chowa.
+    &::after {
+      display: none;
+    }
+  }
+
+  .doc-controls__value-wrap {
+    overflow: visible;
+  }
+
+  .doc-controls__value {
+    white-space: normal;
+  }
+}
+
+// ── Telefon ─────────────────────────────────────────────────────────────────
+
+@media (max-width: 768px) {
+  .sklep-pulpit {
+    gap: 32px;
+  }
+
+  .sklep-liczniki {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sklep-licznik {
+    padding: 16px;
+
+    &__liczba {
+      font-size: 28px;
+    }
+  }
+
+  .sklep-do-ruchu > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sklep-akcje--skrot {
+    justify-items: start;
+  }
+
+  .sklep-lista-kontrolna__punkt {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .sklep-zamowienie__historia li,
+  .sklep-filament li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    span:last-child {
+      text-align: left;
+    }
+  }
+
+  .sklep-akcje__pola label,
+  .sklep-eksport__pola label {
+    flex: 1 1 140px;
+
+    input,
+    select {
+      height: 44px;
+    }
+  }
+
+  // Cele dotykowe co najmniej 44 px (skróty filtrów, licznik w wierszu).
+  .sklep-filtry__skrot {
+    min-height: 44px;
+  }
+
+  // Lista zamówień na telefonie: numer, stan i kwota (pierwsze kolumny, zob. defaultColumns)
+  // mieszczą się na ekranie; dalsze kolumny przewija sama tabela. Plakietka stanu zostaje w jednej
+  // linii („Oczekuje na płatność” łamała się na 3 wiersze), e-mail krótszy.
+  .collection-list--orders .table {
+    max-width: 100%;
+    overflow-x: auto;
+
+    th,
+    td {
+      padding-inline: 6px;
+    }
+
+    .cell-customerEmail > * {
+      max-width: 20ch;
+    }
+  }
+
+  // Tabele panelu (kolejka druku, pozycje zamówienia) zostają tabelami — z nagłówkami kolumn
+  // dla czytnika — i przewijają się w bok w obszarze z fokusem (`.sklep-tabela-przewijana`).
+  .sklep-tabela {
+    font-size: 14px;
+
+    th,
+    td {
+      padding: 8px 12px 8px 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sklep-licznik {
+    transition: none;
+  }
+}

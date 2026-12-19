@@ -1,0 +1,273 @@
+/* Szuflada koszyka (natywny dialog). */
+
+.szuflada {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(460px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--powierzchnia);
+  color: var(--tusz);
+  box-shadow: var(--cien);
+  transform: translateX(100%);
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), overlay 250ms allow-discrete, display 250ms allow-discrete;
+}
+
+.szuflada[open] {
+  transform: translateX(0);
+}
+
+@starting-style {
+  .szuflada[open] {
+    transform: translateX(100%);
+  }
+}
+
+.szuflada::backdrop {
+  background: var(--zaslona);
+  opacity: 0;
+  transition: opacity 250ms ease-out, overlay 250ms allow-discrete, display 250ms allow-discrete;
+}
+
+.szuflada[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .szuflada[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Strona pod szufladą nie przewija się. Bez paska przewijania zarezerwowane miejsce na niego
+   (scrollbar-gutter: stable w podstawa.css) zostawało pustym, nieprzyciemnionym paskiem przy
+   prawej krawędzi — zasłona i szuflada sięgają teraz do krawędzi okna. */
+html:has(.szuflada[open]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.szuflada__uklad {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.szuflada__glowka {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 16px 16px 28px;
+}
+
+.szuflada__tytul {
+  font: 700 var(--t-28) / 1.1 var(--f-naglowki);
+  letter-spacing: -0.015em;
+}
+
+.szuflada__tytul:focus {
+  outline: none;
+}
+
+.szuflada__ile {
+  margin-left: 10px;
+  color: var(--cichy);
+  font: 400 var(--t-13) / 1 var(--f-tekst);
+  letter-spacing: 0;
+}
+
+.ikona-przycisk {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pole);
+}
+
+.ikona-przycisk:hover {
+  background: var(--kafel);
+}
+
+.szuflada__tresc {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 28px;
+}
+
+.pozycja {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--linia);
+}
+
+.pozycja__kafel {
+  grid-row: 1 / span 2;
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-pole);
+  background: var(--kafel);
+}
+
+.pozycja__kafel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pozycja__nazwa {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Krótkie odnośniki tekstowe: pole dotyku 44 px bez zmiany układu. */
+.pozycja__nazwa,
+.okruszki a {
+  position: relative;
+}
+
+.pozycja__nazwa::after,
+.okruszki a::after {
+  content: "";
+  position: absolute;
+  inset: 50% -6px auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.pozycja__nazwa:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pozycja__wybor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.pozycja__cena {
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.pozycja__dol {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.pozycja__usun {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pozycja__usun:hover {
+  color: var(--tusz);
+}
+
+.pozycja__usun[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.szuflada__stopka {
+  padding: 20px 28px 28px;
+  border-top: 1px solid var(--linia);
+}
+
+.prog {
+  margin-bottom: 20px;
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.prog__tor {
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--linia);
+}
+
+.prog__pasek {
+  width: 100%;
+  height: 100%;
+  background: var(--tusz);
+  transform-origin: left;
+  transition: transform var(--ruch);
+}
+
+.suma {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--t-20);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.suma__uwaga {
+  margin: 4px 0 20px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.szuflada__stopka .przycisk {
+  width: 100%;
+}
+
+/* Pusty koszyk: kafel na całą wysokość szuflady z tekstem przy dolnej krawędzi,
+   żeby szuflada nie była pustą białą płaszczyzną. */
+.szuflada__tresc--pusta {
+  display: flex;
+  padding-bottom: 28px;
+}
+
+.pusty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 28px;
+  border-radius: var(--r-kafel);
+  background: var(--kafel);
+}
+
+.pusty__tytul {
+  font: 600 var(--t-20) / 1.3 var(--f-naglowki);
+  letter-spacing: -0.01em;
+}
+
+.pusty__tekst {
+  max-width: 22em;
+  text-wrap: balance;
+  margin: 6px 0 24px;
+  color: var(--cichy);
+}

@@ -1,0 +1,217 @@
+/* Nagłówek strony z licznikiem koszyka i stopka. */
+
+/* Nagłówek strony */
+
+.naglowek {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--tlo);
+  border-bottom: 1px solid var(--linia);
+}
+
+.naglowek__ramka {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--naglowek);
+}
+
+.logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 800 1.75rem / 1 var(--f-naglowki);
+  letter-spacing: -0.045em;
+}
+
+/* Logo z panelu: stała wysokość, szerokość z proporcji pliku. */
+.logo__obraz {
+  width: auto;
+  height: 32px;
+  /* Przy 320 px szerokie logo nie wypycha licznika koszyka poza ekran. */
+  max-width: min(200px, 45vw);
+  object-fit: contain;
+}
+
+.nawigacja {
+  display: flex;
+  gap: 36px;
+}
+
+.nawigacja a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.nawigacja .nawigacja__konto {
+  display: none;
+}
+
+.nawigacja a:hover,
+.stopka a:hover,
+.okruszki a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+.naglowek__akcje {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-przycisk {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.koszyk-przycisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+/* Dyskretny odnośnik do konta klienta obok koszyka (na telefonie jest w menu). */
+.naglowek__konto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.naglowek__konto:hover,
+.koszyk-przycisk:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+.koszyk-licznik {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 8px;
+  border-radius: var(--r-kolo);
+  box-shadow: inset 0 0 0 1px var(--linia);
+  color: var(--cichy);
+  font-size: var(--t-13);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.koszyk-licznik[data-pelny] {
+  background: var(--akcent);
+  color: var(--na-akcencie);
+  box-shadow: none;
+}
+
+/* Stopka */
+
+.stopka {
+  margin-top: var(--sekcja);
+  border-top: 1px solid var(--linia);
+  padding-block: 56px 32px;
+}
+
+.stopka__siatka {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--rynna);
+  row-gap: 40px;
+}
+
+.stopka__marka {
+  grid-column: span 2;
+}
+
+.stopka__opis {
+  margin-top: 12px;
+  max-width: 24em;
+  color: var(--cichy);
+}
+
+.stopka__tytul {
+  margin-bottom: 8px;
+  color: var(--cichy);
+  font: 400 var(--t-13) / 1.5 var(--f-tekst);
+}
+
+.stopka__lista a,
+.stopka__poczta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* E-mail i telefon: każdy w swoim wierszu, obszar dotyku tylko na szerokość tekstu. */
+.stopka__poczta {
+  display: flex;
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.stopka__opis + .stopka__poczta,
+.logo + .stopka__poczta {
+  margin-top: 4px;
+}
+
+span.stopka__poczta {
+  text-decoration: none;
+}
+
+.stopka__sprzedawca {
+  display: block;
+  margin-top: 4px;
+}
+
+.stopka__dol {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  color: var(--cichy);
+  font-size: var(--t-13);
+}
+
+.stopka__motyw {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--tusz);
+  /* Na telefonie długi wiersz sprzedawcy obok ściskał przycisk do „Motyw / nocny” w dwóch
+     wierszach; ustępuje mu tekst po lewej, który i tak się łamie. */
+  white-space: nowrap;
+}
+
+.stopka__motyw:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Podpis przełącznika motywu mówi, co się stanie po kliknięciu; wybiera go CSS po data-motyw. */
+
+.stopka__motyw [data-gdy-motyw="nocny"],
+[data-motyw="nocny"] .stopka__motyw [data-gdy-motyw="jasny"] {
+  display: none;
+}
+
+[data-motyw="nocny"] .stopka__motyw [data-gdy-motyw="nocny"] {
+  display: inline;
+}

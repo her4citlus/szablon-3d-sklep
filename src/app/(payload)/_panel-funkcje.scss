@@ -1,0 +1,403 @@
+// Pulpit: licznik limitu sprzedaży bez firmy, statystyki, kopia zapasowa; rachunek do druku.
+// Tylko istniejące zmienne panelu (custom.scss) — bez nowych kolorów i czcionek.
+
+// ── Licznik limitu (sprzedaż bez firmy) ─────────────────────────────────────
+
+.sklep-limit {
+  padding: 20px;
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--style-radius-l);
+  background: var(--theme-input-bg);
+
+  &__kwoty {
+    strong {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    span {
+      color: var(--theme-elevation-600);
+      font-size: 14px;
+    }
+  }
+
+  &__pasek {
+    height: 12px;
+    max-width: 640px;
+    overflow: hidden;
+    border-radius: var(--style-radius-s);
+    background: var(--theme-elevation-100);
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--theme-elevation-900);
+    }
+
+    &--blisko span,
+    &--przekroczony span {
+      background: var(--sklep-blad-tekst);
+    }
+  }
+
+  &__komunikat {
+    max-width: 68ch;
+    padding: 10px 14px;
+    border-radius: var(--style-radius-m);
+    background: var(--sklep-ostrzezenie-tlo);
+    color: var(--sklep-ostrzezenie-tekst);
+    font-size: 14px;
+
+    &--przekroczony {
+      border-left: 4px solid var(--sklep-blad-tekst);
+    }
+
+    a {
+      color: inherit;
+      font-weight: 600;
+    }
+  }
+}
+
+// ── Statystyki sprzedaży ────────────────────────────────────────────────────
+
+.sklep-statystyki {
+  &__okresy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 48px;
+  }
+
+  &__okres {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+
+  &__lista {
+    h4 {
+      margin: 0 0 4px;
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(6.5em, auto);
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--theme-border-color);
+      font-size: 15px;
+      // Lista, nie tabela: bez cyfr tabelarycznych (szeroka „1” w Onest rozsuwa kwoty).
+
+      span:last-child {
+        color: var(--theme-elevation-600);
+        text-align: right;
+      }
+    }
+  }
+
+  &__miesiace {
+    display: grid;
+    gap: 8px;
+    max-width: 760px;
+  }
+}
+
+.sklep-slupki {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--theme-border-color);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__slupek {
+    width: 50%;
+
+    span {
+      display: block;
+      height: 12px;
+      min-inline-size: 2px;
+      border-radius: var(--style-radius-s);
+      background: var(--theme-elevation-900);
+    }
+  }
+
+  &__liczba {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+}
+
+// ── Kopia zapasowa ──────────────────────────────────────────────────────────
+
+.sklep-kopia {
+  &__opis {
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--theme-elevation-650);
+    font-size: 14px;
+  }
+
+  &__akcja .btn {
+    margin: 0;
+  }
+}
+
+// ── Rachunek do druku ───────────────────────────────────────────────────────
+
+.sklep-rachunek-odnosnik {
+  margin: 0 0 16px;
+
+  .btn {
+    margin: 0;
+  }
+}
+
+.sklep-rachunek {
+  display: grid;
+  gap: 24px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  color: var(--theme-text);
+  font-size: 15px;
+  line-height: 1.5;
+
+  &--brak {
+    gap: 12px;
+  }
+
+  &__ekran {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__akcje {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+
+    a {
+      color: inherit;
+    }
+
+    .btn {
+      margin: 0;
+    }
+  }
+
+  &__zastrzezenie {
+    margin: 0;
+    color: var(--theme-elevation-600);
+    font-size: 13px;
+  }
+
+  &__uwagi {
+    margin: 0;
+    padding: 10px 14px 10px 32px;
+    border-radius: var(--style-radius-m);
+    background: var(--sklep-ostrzezenie-tlo);
+    color: var(--sklep-ostrzezenie-tekst);
+    font-size: 14px;
+  }
+
+  &__dokument {
+    display: grid;
+    gap: 28px;
+    padding: 40px;
+    border: 1px solid var(--theme-border-color);
+    background: var(--theme-elevation-0);
+
+    h1,
+    h2,
+    p,
+    dl,
+    dd {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin-bottom: 4px;
+      color: var(--theme-elevation-600);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    dt {
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+  }
+
+  &__naglowek {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: baseline;
+    justify-content: space-between;
+
+    dl {
+      display: flex;
+      gap: 24px;
+    }
+  }
+
+  &__strony {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  &__pozycje {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 8px 8px 8px 0;
+      border-bottom: 1px solid var(--theme-border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    th:nth-child(n + 3),
+    td:nth-child(n + 3) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    td span {
+      display: block;
+      color: var(--theme-elevation-600);
+      font-size: 13px;
+    }
+
+    tfoot th,
+    tfoot td {
+      border-bottom: 0;
+      font-weight: 700;
+      text-align: right;
+    }
+  }
+
+  &__platnosc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+  }
+
+  &__dopisek {
+    color: var(--theme-elevation-650);
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sklep-statystyki__okresy,
+  .sklep-rachunek__strony {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sklep-slupki__slupek {
+    width: 35%;
+  }
+
+  .sklep-rachunek {
+    padding: 16px 12px 48px;
+
+    &__dokument {
+      padding: 20px 16px;
+    }
+  }
+}
+
+// Wydruk rachunku: A4, sam dokument — bez menu, przycisków i dopisku „wzór”.
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .sklep-rachunek {
+    max-width: none;
+    padding: 0;
+    color: #000;
+    font-size: 11pt;
+
+    &__ekran {
+      display: none !important;
+    }
+
+    &__dokument {
+      padding: 0;
+      border: 0;
+      background: none;
+
+      h2,
+      dt,
+      td span {
+        color: #000;
+      }
+    }
+
+    &__pozycje {
+      th,
+      td {
+        border-bottom-color: #000;
+      }
+
+      tr {
+        break-inside: avoid;
+      }
+    }
+  }
+}

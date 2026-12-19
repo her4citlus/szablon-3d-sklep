@@ -1,0 +1,26 @@
+# Do obrazu Dockera nie trafiają: sekrety, bazy, wgrane pliki, kopie i rzeczy z komputera.
+.git
+node_modules
+.next
+.env*
+!.env.example
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+dane/*.db*
+dane/zapytania-o-druk
+public/media
+public/modele3d
+kopie
+narzedzia/_robocze
+coverage
+playwright-report
+test-results
+blob-report
+.playwright
+*.tsbuildinfo
+next-env.d.ts
+.vscode
+.DS_Store
